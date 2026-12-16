@@ -1,5 +1,7 @@
 # Guía de Planes Predefinidos, Asistente por Objetivo y Entrenamiento Aeróbico — Muvra
 
+> **Idioma / Language:** **Español** | [English](TRAINING_PLANS_AND_CARDIO_GUIDE.md)
+
 > Directriz científica y operativa para el diseño de planes de entrenamiento predefinidos, el generador de recomendaciones según objetivo y la integración de ejercicio aeróbico (entrenamiento concurrente) en **Muvra**.
 
 ---

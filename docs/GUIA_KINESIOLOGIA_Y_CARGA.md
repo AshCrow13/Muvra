@@ -1,5 +1,7 @@
 # Guía Kinesiológica, Biomecánica y de Carga — Muvra
 
+> **Idioma / Language:** **Español** | [English](KINESIOLOGY_AND_LOAD_GUIDE.md)
+
 > Directriz técnica basada en evidencia científica para parametrizar el catálogo de ejercicios, los algoritmos de fatiga/volumen/progresión/descanso, las convenciones de registro y la redacción técnica en **Muvra**.
 
 ---

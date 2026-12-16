@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Muvra</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09090b;
+      --card: #18181b;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 32px 16px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    h1 { margin-top: 0; font-size: 1.75rem; color: #ffffff; }
+    h2 { margin-top: 1.6rem; font-size: 1.1rem; color: var(--accent); }
+    p, li { color: #d4d4d8; font-size: 0.96rem; }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .meta { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">100% Offline • Local-First</span>
+    <p class="meta"><a href="privacy-policy.html" style="color: var(--accent);">Español</a> &middot; <strong>English</strong></p>
+    <h1>Privacy Policy — Muvra</h1>
+    <p class="meta">Last updated: December 15, 2026</p>
+
+    <p>
+      <strong>Muvra</strong> is a personal fitness tracking application built under a strictly <strong>100% local (offline)</strong> architecture. We fully respect your privacy: we do not collect, transmit, sell, or share personal data.
+    </p>
+
+    <h2>1. Data Stored by the App (On Your Device Only)</h2>
+    <ul>
+      <li>Optional sports preferences (`kg`/`lb` unit, rest duration, muscle map silhouette, available equipment, and optional bodyweight for 1RM estimation).</li>
+      <li>Created or imported routines, weekly schedule, custom exercises, and workout session logs.</li>
+    </ul>
+    <p>
+      All of this information is stored exclusively in your device's local SQLite database (or browser `localStorage` in the web preview). There are no user accounts, remote servers, or telemetry.
+    </p>
+
+    <h2>2. Permissions &amp; Notifications</h2>
+    <ul>
+      <li><strong>Local notifications:</strong> used solely to alert you when the inter-set rest timer finishes.</li>
+      <li><strong>Haptic vibration:</strong> optional tactile feedback when completing sets or finishing rest intervals.</li>
+      <li>We never request location, camera, contacts, microphone, or access to medical sensors or Health Connect.</li>
+    </ul>
+
+    <h2>3. Backups &amp; User Control</h2>
+    <p>
+      From <em>Settings &rarr; Local JSON backup</em> you can manually export and import your data in JSON format, as well as export workout history in CSV format. Custody and storage of exported files remain strictly under your control. Uninstalling the app deletes local data from your device.
+    </p>
+
+    <h2>4. Informational Sports Use (Non-Medical)</h2>
+    <p>
+      Muvra is a sports logging and general guidance tool. Its muscular load, recovery guide, volume, and 1RM estimates do not constitute medical advice, diagnosis, or rehabilitation. If you experience sharp pain or persistent discomfort, stop exercising and consult a qualified healthcare professional.
+    </p>
+
+    <h2>5. Open Source</h2>
+    <p>
+      Muvra's source code is distributed under the MIT License for full transparency and personal or portfolio use.
+    </p>
+  </main>
+</body>
+</html>

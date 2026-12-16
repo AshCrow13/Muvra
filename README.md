@@ -16,6 +16,10 @@
   <img alt="Offline First" src="https://img.shields.io/badge/Architecture-100%25%20Offline-10B981.svg" />
 </p>
 
+<p align="center">
+  <strong>Idioma / Language:</strong> <strong>Español</strong> | <a href="README.en.md">English</a>
+</p>
+
 > **Alcance deportivo (no médico):** Todas las métricas de carga muscular, recuperación orientativa, volumen semanal y 1RM estimado son guías deportivas informativas y no sustituyen el criterio de un médico, kinesiólogo o entrenador calificado.
 
 ---
@@ -82,9 +86,9 @@ muvra/
 
 El proyecto cuenta con documentación técnica y científica verificada en PubMed/DOI (25 referencias en la guía kinesiológica y 7 en la guía de planes/cardio):
 
-- [Guía Kinesiológica, Biomecánica y de Carga](docs/GUIA_KINESIOLOGIA_Y_CARGA.md)
-- [Guía de Planes Predefinidos y Cardio](docs/GUIA_PLANES_Y_CARDIO.md)
-- [Política de Privacidad HTML (lista para GitHub Pages)](docs/privacy-policy.html)
+- [Guía Kinesiológica, Biomecánica y de Carga](docs/GUIA_KINESIOLOGIA_Y_CARGA.md) ([English](docs/KINESIOLOGY_AND_LOAD_GUIDE.md))
+- [Guía de Planes Predefinidos y Cardio](docs/GUIA_PLANES_Y_CARDIO.md) ([English](docs/TRAINING_PLANS_AND_CARDIO_GUIDE.md))
+- [Política de Privacidad HTML (lista para GitHub Pages)](docs/privacy-policy.html) ([English](docs/privacy-policy.en.html))
 
 Todos los textos técnicos (`instructions`, `common_mistakes`) y recursos visuales fueron creados desde cero bajo estrategia *clean-room* (sin código ni imágenes de repositorios AGPL-3.0 o fotografías de terceros).
 
