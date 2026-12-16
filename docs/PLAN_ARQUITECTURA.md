@@ -1,6 +1,6 @@
-# Proyecto 7 — Guía Técnica, Arquitectura y Plan de Acción
+# Muvra — Guía Técnica, Arquitectura y Plan de Acción
 
-> Documento maestro de arquitectura, especificaciones técnicas y hoja de ruta para el desarrollo de **Proyecto 7** (nombre provisorio): aplicación móvil de entrenamiento físico *local-first*, sin suscripciones ni publicidad, construida desde cero bajo estrategia *clean-room*.
+> Documento maestro de arquitectura, especificaciones técnicas y hoja de ruta para el desarrollo de **Muvra** (nombre provisorio): aplicación móvil de entrenamiento físico *local-first*, sin suscripciones ni publicidad, construida desde cero bajo estrategia *clean-room*.
 
 ---
 
@@ -39,11 +39,11 @@ Construir una aplicación móvil de entrenamiento físico personal en **español
 2. **Prohibición absoluta sobre proyectos AGPL-3.0, fotografías y textos de terceros:**
    - Está **estrictamente prohibido** copiar código, hacer *fork* o extraer imágenes/GIFs de repositorios con licencia **AGPL-3.0** (como `DuarteSantos8/openGym`, `alexpcosta/opengym` o `wger`), así como usar repositorios con GIFs extraídos sin licencia (como *scrapes* de ExerciseDB).
    - Queda también **prohibido** empaquetar las fotografías JPG o traducir literalmente las instrucciones en inglés de `yuhonas/free-exercise-db` (contienen logos visibles de terceros, rostros reales sin cesión de derechos y provienen de *scrapes* históricos vía `wrkout/exercises.json`, lo que implica riesgo de *license laundering*). De `free-exercise-db` solo pueden tomarse datos factuales de inventario y taxonomía como punto de partida.
-3. **Aislamiento del workspace:** Abrir siempre el editor y los asistentes de IA **directamente dentro de `Proyecto-7/`**, nunca en la carpeta padre donde coexistan repositorios de referencia con licencia AGPL-3.0, evitando indexación o contaminación accidental.
+3. **Aislamiento del workspace:** Abrir siempre el editor y los asistentes de IA **directamente dentro de `muvra/`**, nunca en la carpeta padre donde coexistan repositorios de referencia con licencia AGPL-3.0, evitando indexación o contaminación accidental.
 
 ### Recursos permitidos para uso directo
 
-| Recurso | Licencia | Uso en Proyecto 7 | Detalles verificados |
+| Recurso | Licencia | Uso en Muvra | Detalles verificados |
 | :--- | :--- | :--- | :--- |
 | `yuhonas/free-exercise-db` | **Unlicense** (Dominio Público) | Únicamente referencia factual de inventario y taxonomía (punto de partida para curación propia). **Prohibido** usar sus fotografías JPG o traducciones literales de instrucciones. | 876 registros factuales (requieren curación biomecánica manual por campos nulos y músculos inexactos); fotos e instrucciones descartadas por riesgo de copyright de terceros. |
 | `react-native-body-highlighter` (v3.2.0) | **MIT** | Mapa muscular interactivo frontal y posterior | Soporta `gender` (`male`/`female`), `side` (`front`/`back`), `onBodyPartPress`, `styles.fill`, `color`, `intensity`; usa `react-native-svg` `^15.9.0` |
@@ -78,10 +78,10 @@ Construir una aplicación móvil de entrenamiento físico personal en **español
   - **Post-MVP (v1.1+):** Reemplazo progresivo por **renders 3D propios** (maniquí neutro en Blender exportado a 2–3 frames WebP o WebP animado liviano) sin cambiar la UI ni el esquema de base de datos.
 - **Idioma de la app:** Español.
 
-### Estructura de directorios propuesta (`Proyecto-7/`)
+### Estructura de directorios propuesta (`muvra/`)
 
 ```text
-Proyecto-7/
+muvra/
 ├── docs/                         # Directrices técnicas, kinesiológicas y visuales del proyecto
 │   ├── GUIA_KINESIOLOGIA_Y_CARGA.md
 │   ├── GUIA_PLANES_Y_CARDIO.md
@@ -519,7 +519,7 @@ export const EXERCISE_IMAGES: Record<string, ImageSourcePropType[]> = {
 - **Criterio de aceptación (DoD):** Catálogo JSON validado sin errores de esquema ni campos críticos nulos (`56/56` ejercicios, `17/17` músculos, `4/4` tracking, `9/9` patrones), 0 assets o textos copiados de terceros, y mapa estático `src/data/exerciseImages.ts` generado.
 
 ### Etapa 2 — MVP Offline Funcional
-- [x] Inicializar proyecto Expo (SDK 58, TypeScript estricto) + Expo Router + NativeWind v4 dentro de `Proyecto-7/`, y rasterizar los 18 SVGs base a `.webp` con `sharp`.
+- [x] Inicializar proyecto Expo (SDK 58, TypeScript estricto) + Expo Router + NativeWind v4 dentro de `muvra/`, y rasterizar los 18 SVGs base a `.webp` con `sharp`.
 - [x] Verificar compatibilidad de `react-native-body-highlighter` v3.2.0 con Expo / `react-native-svg` (`BodyMap.tsx` encapsulado y tipado sin errores).
 - [x] Configurar `expo-sqlite` + Drizzle ORM (`schema.ts`, migraciones SQL generadas en `src/db/migrations/`, índices explícitos, `seed.ts` versionado y repositorios).
 - [x] Implementar CRUD de rutinas (`app/routine/[id].tsx`) y biblioteca de ejercicios (`app/(tabs)/library.tsx` con búsqueda bilingüe normalizada, filtros y creación custom).
@@ -558,10 +558,10 @@ export const EXERCISE_IMAGES: Record<string, ImageSourcePropType[]> = {
 
 ## 10. Prompt Maestro para Retomar y Estado Actual
 
-### Prompt de arranque (copiar al abrir una nueva sesión dentro de `Proyecto-7/`)
+### Prompt de arranque (copiar al abrir una nueva sesión dentro de `muvra/`)
 
 ```text
-Actúa como un arquitecto de software e ingeniero móvil senior especializado en React Native (Expo), TypeScript estricto y diseño de aplicaciones local-first. Lee el archivo `PLAN_PROYECTO_7.md` en la raíz de este workspace y las directrices obligatorias en `docs/` (`GUIA_KINESIOLOGIA_Y_CARGA.md`, `PROTOCOLO_CURACION_CATALOGO.md`, `GUIA_ASSETS_VISUALES.md`):
+Actúa como un arquitecto de software e ingeniero móvil senior especializado en React Native (Expo), TypeScript estricto y diseño de aplicaciones local-first. Lee el archivo `docs/PLAN_ARQUITECTURA.md` en la raíz de este workspace y las directrices obligatorias en `docs/` (`GUIA_KINESIOLOGIA_Y_CARGA.md`, `PROTOCOLO_CURACION_CATALOGO.md`, `GUIA_ASSETS_VISUALES.md`):
 - Estrategia legal clean-room estricta (cero código o assets de repos AGPL-3.0; prohibido usar fotos JPG o traducciones literales de free-exercise-db — solo referencia factual; solo react-native-body-highlighter [MIT] y lucide-react-native [MIT] como dependencias de UI/mapa).
 - Assets visuales propios en 2 fases (siluetas simples en MVP -> renders 3D propios en v1.1+ tras contrato `EXERCISE_IMAGES`).
 - Curación biomecánica propia en español (`instructions`, `common_mistakes`, `default_weight_increment_kg`, `fatigue_multiplier`), fatiga presentada como heurística orientativa y aviso de uso deportivo (no médico).

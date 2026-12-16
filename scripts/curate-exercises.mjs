@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Script de curación, validación, exportación de auditoría y generación de assets
- * para Proyecto 7 (clean-room, sin dependencias de repositorios externos).
+ * para Muvra (clean-room, sin dependencias de repositorios externos).
  *
  * Modos:
  *   --build-catalog      Ensambla src/data/exercises.seed.json desde src/data/catalog/*.json

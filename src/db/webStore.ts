@@ -132,7 +132,6 @@ interface WebPersistedState {
 }
 
 const STORAGE_KEY = 'muvra_web_v1';
-const LEGACY_STORAGE_KEY = 'proyecto7_web_preview_v1';
 
 interface StorageLike {
   getItem(key: string): string | null;
@@ -170,7 +169,7 @@ export function initWebStore(): void {
   const storage = getStorage();
   if (!storage) return;
   try {
-    const raw = storage.getItem(STORAGE_KEY) ?? storage.getItem(LEGACY_STORAGE_KEY);
+    const raw = storage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<WebPersistedState>;
       if (parsed.settings) {

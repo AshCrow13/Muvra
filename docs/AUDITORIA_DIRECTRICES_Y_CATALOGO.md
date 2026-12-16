@@ -1,7 +1,7 @@
-# Auditoría Documentada de Directrices, Catálogo y Concordancia — Proyecto 7
+# Auditoría Documentada de Directrices, Catálogo y Concordancia — Muvra
 
 > **Fecha de auditoría:** 2026-12-15  
-> **Alcance:** Revisión completa de las directrices en `docs/` (`GUIA_KINESIOLOGIA_Y_CARGA.md`, `GUIA_PLANES_Y_CARDIO.md`, `PROTOCOLO_CURACION_CATALOGO.md`, `GUIA_ASSETS_VISUALES.md`, `WIREFRAMES_MVP.md`), documento maestro `PLAN_PROYECTO_7.md`, catálogo de ejercicios (`src/data/exercises.seed.json`, auditado en 114 → ampliado a **120 ejercicios**) y concordancia con el código fuente (`src/domain/`, `app/`).
+> **Alcance:** Revisión completa de las directrices en `docs/` (`GUIA_KINESIOLOGIA_Y_CARGA.md`, `GUIA_PLANES_Y_CARDIO.md`, `PROTOCOLO_CURACION_CATALOGO.md`, `GUIA_ASSETS_VISUALES.md`, `WIREFRAMES_MVP.md`), documento maestro `docs/PLAN_ARQUITECTURA.md`, catálogo de ejercicios (`src/data/exercises.seed.json`, auditado en 114 → ampliado a **120 ejercicios**) y concordancia con el código fuente (`src/domain/`, `app/`).
 
 ---
 
@@ -12,7 +12,7 @@
    - Se detectó y corrigió una inconsistencia (`wall_sit` tenía `mechanic: "isolation"` con `movement_pattern: "squat"`, corregido a `"compound"`).
    - Se documentaron explícitamente dos convenciones biomecánicas válidas: `dumbbell + total` para ejercicios sostenidos a dos manos con una sola mancuerna (`goblet_squat`, `overhead_dumbbell_triceps_extension`) y `hinge + push` para extensiones de cadera en banco/suelo (`barbell_hip_thrust`, `glute_bridge`, `single_leg_hip_thrust`, `band_glute_bridge`) frente a `hinge + pull` en bisagras de tracción.
    - Se detectaron brechas de cobertura muscular (`abductors`: 1 primario, `lower back`: 1 primario, `adductors`: 2 primarios, `neck`: 1 primario, `kettlebells`: 4 ejercicios) y se añadieron **6 ejercicios *clean-room*** en `src/data/catalog/09-audit-additions.json` (total: **120 ejercicios**).
-3. **Concordancia Directrices ↔ Código:** Se corrigieron discrepancias puntuales detectadas en la interfaz y buscador (microcopy `per_side`, indicador `—` de RIR en series `warmup`, etiqueta `Lastre`/`Extra` en `bodyweight_reps`/`bands`, ampliación de sinónimos ES/LATAM en `search.ts`, aviso deportivo en `settings.tsx` y actualización de `WIREFRAMES_MVP.md`, `GUIA_ASSETS_VISUALES.md`, `PROTOCOLO_CURACION_CATALOGO.md` y `PLAN_PROYECTO_7.md`).
+3. **Concordancia Directrices ↔ Código:** Se corrigieron discrepancias puntuales detectadas en la interfaz y buscador (microcopy `per_side`, indicador `—` de RIR en series `warmup`, etiqueta `Lastre`/`Extra` en `bodyweight_reps`/`bands`, ampliación de sinónimos ES/LATAM en `search.ts`, aviso deportivo en `settings.tsx` y actualización de `WIREFRAMES_MVP.md`, `GUIA_ASSETS_VISUALES.md`, `PROTOCOLO_CURACION_CATALOGO.md` y `docs/PLAN_ARQUITECTURA.md`).
 
 ---
 
@@ -72,4 +72,4 @@
 | **RIR en `warmup`** | Series `W` mostraban `2` en el botón de RIR aunque `fatigue.ts` las excluye (`0`) | Renderizado `—` neutro en `app/workout/[sessionId].tsx` cuando `set_type === 'warmup'` |
 | **Etiqueta `bodyweight_reps`/`bands`** | La cabecera mostraba `kg`/`lb` genérico en lugar de diferenciar lastre/extra opcional | Etiqueta `Lastre (kg/lb)` en `bodyweight_reps` y `Extra (kg/lb)` cuando `equipment === 'bands'` |
 | **Aviso deportivo (`settings.tsx`)** | Decía solo *"entrenamiento de fuerza"* omitiendo aeróbico y movilidad | Actualizado a *"entrenamiento de fuerza, aeróbico y movilidad"* |
-| **Docs desactualizados** | `GUIA_ASSETS_VISUALES.md` aún mencionaba `9 patrones / 18 SVGs`; `WIREFRAMES_MVP.md` mencionaba 4 pestañas y fondo claro; `PLAN_PROYECTO_7.md` mencionaba 4 pestañas y omitía `'cardio'` en tabla `exercises` | Todos los documentos sincronizados a **5 pestañas**, **10 patrones / 20 SVGs**, **120 ejercicios** y paleta **Gris Oscuro + Verde Esmeralda** |
+| **Docs desactualizados** | `GUIA_ASSETS_VISUALES.md` aún mencionaba `9 patrones / 18 SVGs`; `WIREFRAMES_MVP.md` mencionaba 4 pestañas y fondo claro; `docs/PLAN_ARQUITECTURA.md` mencionaba 4 pestañas y omitía `'cardio'` en tabla `exercises` | Todos los documentos sincronizados a **5 pestañas**, **10 patrones / 20 SVGs**, **120 ejercicios** y paleta **Gris Oscuro + Verde Esmeralda** |

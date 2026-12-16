@@ -1,6 +1,6 @@
-# Guía Kinesiológica, Biomecánica y de Carga — Proyecto 7
+# Guía Kinesiológica, Biomecánica y de Carga — Muvra
 
-> Directriz técnica basada en evidencia científica para parametrizar el catálogo de ejercicios, los algoritmos de fatiga/volumen/progresión/descanso, las convenciones de registro y la redacción técnica en **Proyecto 7**.
+> Directriz técnica basada en evidencia científica para parametrizar el catálogo de ejercicios, los algoritmos de fatiga/volumen/progresión/descanso, las convenciones de registro y la redacción técnica en **Muvra**.
 
 ---
 
@@ -145,7 +145,7 @@ Para mantener coherencia entre el peso ingresado, el 1RM estimado, el volumen se
 
 ### Correcciones biomecánicas típicas frente a bases públicas (ej. `free-exercise-db`)
 
-| Ejercicio | Error frecuente en datos públicos | Asignación curada en Proyecto 7 |
+| Ejercicio | Error frecuente en datos públicos | Asignación curada en Muvra |
 | :--- | :--- | :--- |
 | `barbell_deadlift` | Marca solo `lower back` como primario y da igual peso secundario a `glutes` y `calves` | **Primarios (`1.0`):** `glutes`, `hamstrings`. **Secundarios:** `quadriceps` (`0.5`), `lower back` (`0.5`), `traps` (`0.25`), `forearms` (`0.25`), `lats` (`0.25`). |
 | `barbell_back_squat` | Da el mismo peso secundario a `calves` que a `glutes` | **Primarios (`1.0`):** `quadriceps`, `glutes`. **Secundarios:** `adductors` (`0.5`), `lower back` (`0.5`), `hamstrings` (`0.25`). Omitir `calves`. |
@@ -238,12 +238,12 @@ Todo texto se redacta **100% desde cero en español neutro** (sin traducir liter
 
 ### Variación planificada de ejercicios e hipertrofia regional
 - **Kassiano et al. (2022)** (*J Strength Cond Res* 36(6):1753–1762, PMID `35438660`) demostraron en una revisión sistemática que variar ejercicios de forma **planificada y biomecánicamente complementaria** (por ejemplo, distintos ángulos de empuje o tracción entre Día A y Día B, o rotación controlada entre mesociclos de 6–12 semanas) favorece la **hipertrofia regional** y la **fuerza dinámica** en comparación con repetir siempre un único ejercicio.
-- **Advertencia práctica:** cambiar ejercicios de manera aleatoria en cada sesión perjudica el aprendizaje motor y dificulta medir la sobrecarga progresiva. Por ello, Proyecto 7 fija variantes distintas entre días dentro de la misma semana (ej. *Full Body A / B / C* o *Torso A / B*) y conserva esas rutinas estables durante el mesociclo.
+- **Advertencia práctica:** cambiar ejercicios de manera aleatoria en cada sesión perjudica el aprendizaje motor y dificulta medir la sobrecarga progresiva. Por ello, Muvra fija variantes distintas entre días dentro de la misma semana (ej. *Full Body A / B / C* o *Torso A / B*) y conserva esas rutinas estables durante el mesociclo.
 
 ### Eficacia de bandas elásticas y kettlebells
 - **Lopes et al. (2019)** (*SAGE Open Med*, PMID `30815258`, PMCID `PMC6383082`) concluyeron mediante revisión sistemática y metaanálisis que el entrenamiento con **bandas elásticas** produce ganancias de fuerza comparables al entrenamiento convencional (pesas/máquinas) cuando se equipara el nivel de esfuerzo (`1–3 RIR`).
 - **Meigh et al. (2019)** (*BMC Sports Sci Med Rehabil*, PMID `31497302`) documentaron en su revisión de alcance la utilidad práctica de las **kettlebells** para fuerza, potencia de cadera y resistencia muscular.
-- **Regla de registro en Proyecto 7:** los ejercicios con `equipment: "bands"` usan `tracking_type: "bodyweight_reps"` con `default_weight_increment_kg: 0` y `load_input_mode: "total"` (o `per_side` en unilaterales) para evitar introducir pesos ficticios en kg; el usuario progresa aumentando repeticiones o pasando a una banda de mayor tensión. Los ejercicios con `kettlebells` usan `weight_reps` con su carga real en kg (`per_side` para trabajo a una mano o `total` para balanceos/sentadillas copa).
+- **Regla de registro en Muvra:** los ejercicios con `equipment: "bands"` usan `tracking_type: "bodyweight_reps"` con `default_weight_increment_kg: 0` y `load_input_mode: "total"` (o `per_side` en unilaterales) para evitar introducir pesos ficticios en kg; el usuario progresa aumentando repeticiones o pasando a una banda de mayor tensión. Los ejercicios con `kettlebells` usan `weight_reps` con su carga real en kg (`per_side` para trabajo a una mano o `total` para balanceos/sentadillas copa).
 
 ### Movilidad y estiramientos post-sesión (`category: 'stretching'`)
 - **Afonso et al. (2021)** (*Healthcare*, PMID `33917036`, PMCID `PMC8067745`) demostraron que el entrenamiento de fuerza con rango completo mejora la amplitud de movimiento de forma comparable al estiramiento dedicado, mientras que **Behm et al. (2023)** (*Sports Med Open*, PMID `37962880`, PMCID `PMC10646039`) sintetizan que los estiramientos estáticos prolongados son más adecuados **al finalizar la sesión** (vuelta a la calma) para evitar pérdidas agudas de fuerza si preceden inmediatamente a levantamientos máximos.
@@ -270,7 +270,7 @@ Todo texto se redacta **100% desde cero en español neutro** (sin traducir liter
 - **Onboarding (aceptación breve):**
   > *"Esta aplicación es una herramienta de registro y guía deportiva orientativa. No sustituye el criterio de un médico, kinesiólogo ni entrenador calificado. Si sientes dolor agudo, mareos o molestia articular, detén el ejercicio y consulta a un profesional de la salud."*
 - **Ajustes (texto completo):**
-  > *"Aviso de uso deportivo: Proyecto 7 ofrece registros locales, estimaciones orientativas de carga muscular (basadas en heurísticas de volumen, RIR y tiempo transcurrido) e instrucciones técnicas generales para entrenamiento de fuerza. Sus cálculos no constituyen asesoramiento médico, diagnóstico ni rehabilitación. Antes de iniciar o modificar un programa de ejercicio físico intenso, considera consultar a un profesional de la salud. Todos tus datos se almacenan exclusivamente en tu dispositivo."*
+  > *"Aviso de uso deportivo: Muvra ofrece registros locales, estimaciones orientativas de carga muscular (basadas en heurísticas de volumen, RIR y tiempo transcurrido) e instrucciones técnicas generales para entrenamiento de fuerza. Sus cálculos no constituyen asesoramiento médico, diagnóstico ni rehabilitación. Antes de iniciar o modificar un programa de ejercicio físico intenso, considera consultar a un profesional de la salud. Todos tus datos se almacenan exclusivamente en tu dispositivo."*
 - **Modal de sustitución por molestia (microcopy 1–2 líneas):**
   > *"Si cambias este ejercicio por molestia o incomodidad, evita entrenar sobre dolor agudo. Si la molestia persiste, consulta a un profesional."*
 

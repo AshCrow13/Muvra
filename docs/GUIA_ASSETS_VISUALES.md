@@ -1,4 +1,4 @@
-# Guía de Assets Visuales (Siluetas MVP → Renders 3D) — Proyecto 7
+# Guía de Assets Visuales (Siluetas MVP → Renders 3D) — Muvra
 
 > Especificación gráfica, técnica, de accesibilidad e integración para producir assets visuales 100% propios, ligeros y offline, desacoplados detrás de `src/data/exerciseImages.ts`.
 
@@ -119,7 +119,7 @@ Todo el material fuente pesado vive en `art/blender/` (excluido del bundle de Ex
 
 ### Estructura de carpetas
 ```text
-Proyecto-7/
+muvra/
 ├── art/                          # Fuente editable (FUERA del bundle de Expo)
 │   ├── silhouettes/<id>/         # 0.svg, 1.svg (Fase 1)
 │   └── blender/                  # studio_master.blend + render_batch.py (Fase 2)

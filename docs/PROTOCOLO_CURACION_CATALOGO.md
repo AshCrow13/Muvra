@@ -1,4 +1,4 @@
-# Protocolo de Curación del Catálogo — Proyecto 7
+# Protocolo de Curación del Catálogo — Muvra
 
 > Procedimiento operativo para construir `src/data/muscles.seed.json` y `src/data/exercises.seed.json` en la Etapa 1, validar el esquema con `scripts/curate-exercises.mjs` y preparar la auditoría kinesiológica antes de escalar a 150–200 ejercicios.
 

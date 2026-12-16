@@ -2,7 +2,7 @@ import { drizzle } from 'drizzle-orm/expo-sqlite';
 import { openDatabaseSync } from 'expo-sqlite';
 import * as schema from './schema';
 
-export const DATABASE_NAME = 'proyecto7.db';
+export const DATABASE_NAME = 'muvra.db';
 
 export const sqlite = openDatabaseSync(DATABASE_NAME);
 

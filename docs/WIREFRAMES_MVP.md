@@ -1,4 +1,4 @@
-# Wireframes MVP — Proyecto 7
+# Wireframes MVP — Muvra
 
 > Especificación estructural y de flujos UX para las **5 pestañas principales** (`Rutinas`, `Calendario`, `Biblioteca`, `Progreso`, `Ajustes`), Planes (`/plans`), entrenamiento activo, detalle de ejercicio y ajustes. Paleta **Gris Oscuro (`#09090B` / `#18181B`) + Verde Esmeralda (`#10B981`)**, diseñada para **operación con una mano en el gimnasio** y **100% offline**.
 

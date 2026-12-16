@@ -1,6 +1,6 @@
-# Guía de Planes Predefinidos, Asistente por Objetivo y Entrenamiento Aeróbico — Proyecto 7
+# Guía de Planes Predefinidos, Asistente por Objetivo y Entrenamiento Aeróbico — Muvra
 
-> Directriz científica y operativa para el diseño de planes de entrenamiento predefinidos, el generador de recomendaciones según objetivo y la integración de ejercicio aeróbico (entrenamiento concurrente) en **Proyecto 7**.
+> Directriz científica y operativa para el diseño de planes de entrenamiento predefinidos, el generador de recomendaciones según objetivo y la integración de ejercicio aeróbico (entrenamiento concurrente) en **Muvra**.
 
 ---
 
@@ -39,9 +39,9 @@ Esta guía complementa `GUIA_KINESIOLOGIA_Y_CARGA.md` para ampliar la aplicació
 
 ## 3. Dosificación aeróbica sin sensores médicos (Escala *Talk Test* / RPE 1–10)
 
-Dado que Proyecto 7 es *local-first* y no depende de bandas cardíacas ni permisos de sensores, la dosificación aeróbica se apoya en el **Talk Test** validado científicamente como marcador fiable de intensidad moderada a vigorosa (**Reed & Pipe, 2014**, PMID `25010379`; **Reed & Pipe, 2016**, PMID `26897182`):
+Dado que Muvra es *local-first* y no depende de bandas cardíacas ni permisos de sensores, la dosificación aeróbica se apoya en el **Talk Test** validado científicamente como marcador fiable de intensidad moderada a vigorosa (**Reed & Pipe, 2014**, PMID `25010379`; **Reed & Pipe, 2016**, PMID `26897182`):
 
-| Nivel | Intensidad | *Talk Test* (prueba del habla) | Uso recomendado en Proyecto 7 |
+| Nivel | Intensidad | *Talk Test* (prueba del habla) | Uso recomendado en Muvra |
 | :--- | :---: | :--- | :--- |
 | **Zona 2 (Moderada)** | RPE `4–6` | Puedes mantener una conversación en frases completas sin jadear | Base cardiovascular, pérdida de grasa, recuperación activa y salud general (`25–45 min`) |
 | **Zona 3–4 (Vigorosa)** | RPE `7–8` | Solo puedes decir frases cortas | Mejora de capacidad aeróbica en menos tiempo (`20–30 min`) |
