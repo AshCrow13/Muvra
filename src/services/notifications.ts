@@ -1,5 +1,6 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
+import type { AppLanguage } from '@/domain/types';
 
 export const REST_TIMER_CHANNEL_ID = 'rest-timer';
 
@@ -13,11 +14,13 @@ Notifications.setNotificationHandler({
   }),
 });
 
-export async function setupNotificationChannel(): Promise<boolean> {
+export async function setupNotificationChannel(
+  lang: AppLanguage = 'es'
+): Promise<boolean> {
   try {
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync(REST_TIMER_CHANNEL_ID, {
-        name: 'Temporizador de descanso',
+        name: lang === 'en' ? 'Rest timer' : 'Temporizador de descanso',
         importance: Notifications.AndroidImportance.HIGH,
         sound: 'default',
         vibrationPattern: [0, 250, 150, 250],
@@ -34,16 +37,21 @@ export async function setupNotificationChannel(): Promise<boolean> {
 
 export async function scheduleRestNotification(
   restEndsAt: number,
-  options: { sound: boolean; exerciseLabel?: string | null }
+  options: { sound: boolean; exerciseLabel?: string | null; lang?: AppLanguage }
 ): Promise<string | null> {
+  const isEn = options.lang === 'en';
   try {
     const seconds = Math.max(1, Math.ceil((restEndsAt - Date.now()) / 1000));
     const id = await Notifications.scheduleNotificationAsync({
       content: {
-        title: 'Descanso terminado',
+        title: isEn ? 'Rest finished' : 'Descanso terminado',
         body: options.exerciseLabel
-          ? `Listo para la siguiente serie de ${options.exerciseLabel}`
-          : 'Es momento de continuar con tu siguiente serie.',
+          ? isEn
+            ? `Ready for the next set of ${options.exerciseLabel}`
+            : `Listo para la siguiente serie de ${options.exerciseLabel}`
+          : isEn
+            ? 'Time to continue with your next set.'
+            : 'Es momento de continuar con tu siguiente serie.',
         sound: options.sound ? 'default' : undefined,
       },
       trigger: {

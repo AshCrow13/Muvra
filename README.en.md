@@ -57,7 +57,7 @@
 | **i18n** | Zero-dependency typed dictionary (`src/i18n/`) with compile-time & test ES/EN key parity |
 | **Visualization** | `react-native-body-highlighter` (native) + pure HTML `<svg>` `BodyMap.web.tsx` + custom `react-native-svg` charts |
 | **Notifications & Haptics** | `expo-notifications` + `expo-haptics` |
-| **Testing & CI** | **Jest** + `ts-jest` (15 suites: pure domain + end-to-end lifecycle integration) & **GitHub Actions** (`.github/workflows/ci.yml`) |
+| **Testing & CI** | **Jest** + `ts-jest` (17 suites, 56 tests: pure domain + end-to-end lifecycle integration) & **GitHub Actions** (`.github/workflows/ci.yml`) |
 
 ### Repository Structure
 
@@ -77,7 +77,7 @@ muvra/
 │   ├── i18n/              # Typed ES/EN dictionaries and useTranslation hook
 │   ├── services/          # Local notifications and JSON/CSV export transfer (.ts + .web.ts)
 │   └── store/             # Zustand stores
-└── __tests__/             # 15 Jest suites (domain + end-to-end integration)
+└── __tests__/             # 17 Jest suites (56 tests: domain + end-to-end integration)
 ```
 
 ---

@@ -37,19 +37,24 @@ export default function SettingsScreen() {
   const [importText, setImportText] = useState('');
 
   const importValidation = useMemo(
-    () => (importText.trim() ? parseAndValidateBackup(importText) : null),
-    [importText]
+    () => (importText.trim() ? parseAndValidateBackup(importText, lang) : null),
+    [importText, lang]
   );
 
   const exportValidation = useMemo(
-    () => (exportedJson.trim() ? parseAndValidateBackup(exportedJson) : null),
-    [exportedJson]
+    () => (exportedJson.trim() ? parseAndValidateBackup(exportedJson, lang) : null),
+    [exportedJson, lang]
   );
 
   const handleExport = async () => {
     const json = exportDatabaseBackup();
     const dateSlug = new Date().toISOString().slice(0, 10);
-    const msg = await exportBackupFile(json, `muvra-backup-${dateSlug}.json`);
+    const msg = await exportBackupFile(
+      json,
+      `muvra-backup-${dateSlug}.json`,
+      'application/json',
+      lang
+    );
     setExportedJson(json);
     setExportStatusMsg(msg);
     setExportModalOpen(true);
@@ -66,7 +71,8 @@ export default function SettingsScreen() {
     const msg = await exportBackupFile(
       csv,
       `muvra-workouts-${dateSlug}.csv`,
-      'text/csv;charset=utf-8'
+      'text/csv;charset=utf-8',
+      lang
     );
     showAlert(t('settings.csvSuccessTitle'), msg);
   };
@@ -85,11 +91,19 @@ export default function SettingsScreen() {
         ? `Your current routines and sessions will be replaced by the backup (${summary.routinesCount} routines, ${summary.sessionsCount} sessions, ${summary.setsCount} sets).`
         : `Se reemplazarán tus rutinas y sesiones actuales por el respaldo (${summary.routinesCount} rutinas, ${summary.sessionsCount} sesiones, ${summary.setsCount} series).`,
       () => {
-        importDatabaseBackup(payload);
-        loadSettings();
-        setImportModalOpen(false);
-        setImportText('');
-        showAlert(t('settings.backupSuccess'), t('settings.backupSuccess'));
+        try {
+          importDatabaseBackup(payload);
+          loadSettings();
+          setImportModalOpen(false);
+          setImportText('');
+          showAlert(t('settings.backupSuccess'), t('settings.backupSuccess'));
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          showAlert(
+            lang === 'en' ? 'Restore failed' : 'Error al restaurar',
+            msg
+          );
+        }
       },
       t('settings.backupRestoreBtn')
     );
@@ -114,9 +128,14 @@ export default function SettingsScreen() {
             rest_vibration_enabled: settings.rest_vibration_enabled ? 1 : 0,
           },
         });
-        importDatabaseBackup(payload);
-        loadSettings();
-        showAlert(t('settings.demoTitle'), t('settings.demoSuccess'));
+        try {
+          importDatabaseBackup(payload);
+          loadSettings();
+          showAlert(t('settings.demoTitle'), t('settings.demoSuccess'));
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          showAlert(t('settings.demoTitle'), msg);
+        }
       },
       t('settings.demoBtn')
     );
@@ -497,7 +516,11 @@ export default function SettingsScreen() {
               <Text className="text-lg font-bold text-zinc-100">
                 {t('settings.backupExportBtn')}
               </Text>
-              <Pressable onPress={() => setExportModalOpen(false)}>
+              <Pressable
+                onPress={() => setExportModalOpen(false)}
+                accessibilityRole="button"
+                accessibilityLabel={lang === 'en' ? 'Close' : 'Cerrar'}
+              >
                 <X color="#A1A1AA" size={22} />
               </Pressable>
             </View>
@@ -541,7 +564,11 @@ export default function SettingsScreen() {
               <Text className="text-lg font-bold text-zinc-100">
                 {t('settings.backupImportBtn')}
               </Text>
-              <Pressable onPress={() => setImportModalOpen(false)}>
+              <Pressable
+                onPress={() => setImportModalOpen(false)}
+                accessibilityRole="button"
+                accessibilityLabel={lang === 'en' ? 'Close' : 'Cerrar'}
+              >
                 <X color="#A1A1AA" size={22} />
               </Pressable>
             </View>

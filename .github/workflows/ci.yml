@@ -31,3 +31,6 @@ jobs:
 
       - name: Run Jest unit & integration tests
         run: npm test
+
+      - name: Export Expo Web bundle
+        run: npx expo export --platform web

@@ -139,7 +139,11 @@ interface StorageLike {
 }
 
 function getStorage(): StorageLike | null {
-  const g = globalThis as unknown as { localStorage?: StorageLike };
+  const g = globalThis as unknown as {
+    localStorage?: StorageLike;
+    window?: unknown;
+  };
+  if (typeof g.window === 'undefined') return null;
   return g.localStorage ?? null;
 }
 

@@ -125,6 +125,8 @@ export default function CalendarScreen() {
           <View className="mb-3 flex-row items-center justify-between">
             <Pressable
               onPress={() => shiftMonth(-1)}
+              accessibilityRole="button"
+              accessibilityLabel={lang === 'en' ? 'Previous month' : 'Mes anterior'}
               className="rounded-xl bg-zinc-800 p-2 active:bg-zinc-700"
             >
               <ChevronLeft color="#A1A1AA" size={18} />
@@ -134,6 +136,8 @@ export default function CalendarScreen() {
             </Text>
             <Pressable
               onPress={() => shiftMonth(1)}
+              accessibilityRole="button"
+              accessibilityLabel={lang === 'en' ? 'Next month' : 'Mes siguiente'}
               className="rounded-xl bg-zinc-800 p-2 active:bg-zinc-700"
             >
               <ChevronRight color="#A1A1AA" size={18} />

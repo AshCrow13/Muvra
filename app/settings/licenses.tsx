@@ -53,6 +53,8 @@ export default function LicensesScreen() {
       <View className="flex-row items-center gap-3 px-4 py-3">
         <Pressable
           onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel={lang === 'en' ? 'Go back' : 'Volver'}
           className="rounded-xl border border-zinc-800 bg-zinc-900 p-2"
         >
           <ArrowLeft color="#A1A1AA" size={20} />

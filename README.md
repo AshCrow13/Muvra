@@ -57,7 +57,7 @@
 | **i18n** | Módulo propio tipado cero-dependencias (`src/i18n/`) con paridad ES/EN verificada en compilación y tests |
 | **Visualización** | `react-native-body-highlighter` + gráficos SVG propios (`react-native-svg`) |
 | **Notificaciones y Hápticos** | `expo-notifications` + `expo-haptics` |
-| **Testing & CI** | **Jest** + `ts-jest` (15 suites: dominio + integración end-to-end) y **GitHub Actions** (`.github/workflows/ci.yml`) |
+| **Testing & CI** | **Jest** + `ts-jest` (17 suites, 56 tests: dominio + integración end-to-end) y **GitHub Actions** (`.github/workflows/ci.yml`) |
 
 ### Estructura del repositorio
 
@@ -77,7 +77,7 @@ muvra/
 │   ├── i18n/              # Diccionarios ES/EN tipados y hook useTranslation
 │   ├── services/          # Notificaciones y transferencia de respaldos JSON/CSV (.ts + .web.ts)
 │   └── store/             # Zustand stores
-└── __tests__/             # 15 suites Jest (dominio + integración de ciclo de vida)
+└── __tests__/             # 17 suites Jest (56 tests: dominio + integración de ciclo de vida)
 ```
 
 ---

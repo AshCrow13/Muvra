@@ -1,5 +1,16 @@
+import exercisesSeed from '@/data/exercises.seed.json';
+import musclesSeed from '@/data/muscles.seed.json';
+import type { AppLanguage } from '@/domain/types';
+
 export const BACKUP_SCHEMA_VERSION = 1;
-export const BACKUP_APP_VERSION = '1.0.0';
+export const BACKUP_APP_VERSION = '1.0.1';
+
+const SEED_EXERCISE_IDS = new Set(
+  (exercisesSeed as { id: string }[]).map((e) => e.id)
+);
+const SEED_MUSCLE_IDS = new Set(
+  (musclesSeed as { id: string }[]).map((m) => m.id)
+);
 
 export interface BackupUserSettingsRow {
   id: number;
@@ -165,39 +176,65 @@ export function serializeBackup(data: BackupData, now = new Date()): string {
 /**
  * Parsea y valida un respaldo JSON verificando schema_version, estructura e integridad referencial.
  */
-export function parseAndValidateBackup(rawJson: string): BackupValidationResult {
+export function parseAndValidateBackup(
+  rawJson: string,
+  lang: AppLanguage = 'es'
+): BackupValidationResult {
+  const isEn = lang === 'en';
   const trimmed = rawJson.trim();
   if (!trimmed) {
-    return { ok: false, error: 'El respaldo JSON está vacío.' };
+    return {
+      ok: false,
+      error: isEn ? 'The JSON backup is empty.' : 'El respaldo JSON está vacío.',
+    };
   }
 
   let parsed: unknown;
   try {
     parsed = JSON.parse(trimmed);
   } catch {
-    return { ok: false, error: 'El texto no tiene un formato JSON válido.' };
+    return {
+      ok: false,
+      error: isEn
+        ? 'The text is not valid JSON.'
+        : 'El texto no tiene un formato JSON válido.',
+    };
   }
 
   if (!isRecord(parsed)) {
-    return { ok: false, error: 'La raíz del respaldo debe ser un objeto JSON.' };
+    return {
+      ok: false,
+      error: isEn
+        ? 'Backup root must be a JSON object.'
+        : 'La raíz del respaldo debe ser un objeto JSON.',
+    };
   }
 
   if (parsed.schema_version !== BACKUP_SCHEMA_VERSION) {
     return {
       ok: false,
-      error: `Versión de esquema no soportada (${String(parsed.schema_version)}). Se esperaba v${BACKUP_SCHEMA_VERSION}.`,
+      error: isEn
+        ? `Unsupported schema version (${String(parsed.schema_version)}). Expected v${BACKUP_SCHEMA_VERSION}.`
+        : `Versión de esquema no soportada (${String(parsed.schema_version)}). Se esperaba v${BACKUP_SCHEMA_VERSION}.`,
     };
   }
 
   if (!isRecord(parsed.data)) {
-    return { ok: false, error: 'Falta el bloque "data" en el respaldo.' };
+    return {
+      ok: false,
+      error: isEn
+        ? 'Missing "data" block in backup.'
+        : 'Falta el bloque "data" en el respaldo.',
+    };
   }
 
   for (const key of REQUIRED_ARRAYS) {
     if (!Array.isArray(parsed.data[key])) {
       return {
         ok: false,
-        error: `Falta o es inválido el arreglo obligatorio "data.${key}".`,
+        error: isEn
+          ? `Missing or invalid required array "data.${key}".`
+          : `Falta o es inválido el arreglo obligatorio "data.${key}".`,
       };
     }
   }
@@ -207,10 +244,17 @@ export function parseAndValidateBackup(rawJson: string): BackupValidationResult 
   const customExIds = new Set<string>();
   for (const ex of data.custom_exercises) {
     if (!isRecord(ex) || typeof ex.id !== 'string' || !ex.id || typeof ex.name_es !== 'string') {
-      return { ok: false, error: 'Registro inválido en "custom_exercises".' };
+      return {
+        ok: false,
+        error: isEn
+          ? 'Invalid record in "custom_exercises".'
+          : 'Registro inválido en "custom_exercises".',
+      };
     }
     customExIds.add(ex.id);
   }
+
+  const validExerciseIds = new Set<string>([...SEED_EXERCISE_IDS, ...customExIds]);
 
   for (const em of data.custom_exercise_muscles) {
     if (
@@ -220,7 +264,17 @@ export function parseAndValidateBackup(rawJson: string): BackupValidationResult 
     ) {
       return {
         ok: false,
-        error: 'Integridad rota: "custom_exercise_muscles" referencia un ejercicio inexistente.',
+        error: isEn
+          ? 'Broken integrity: "custom_exercise_muscles" references a non-existent exercise.'
+          : 'Integridad rota: "custom_exercise_muscles" referencia un ejercicio inexistente.',
+      };
+    }
+    if (typeof em.muscle_id !== 'string' || !SEED_MUSCLE_IDS.has(em.muscle_id)) {
+      return {
+        ok: false,
+        error: isEn
+          ? `Broken integrity: "custom_exercise_muscles" references an unknown muscle (${String(em.muscle_id)}).`
+          : `Integridad rota: "custom_exercise_muscles" referencia un músculo desconocido (${String(em.muscle_id)}).`,
       };
     }
   }
@@ -228,7 +282,12 @@ export function parseAndValidateBackup(rawJson: string): BackupValidationResult 
   const routineIds = new Set<string>();
   for (const r of data.routines) {
     if (!isRecord(r) || typeof r.id !== 'string' || !r.id || typeof r.name !== 'string') {
-      return { ok: false, error: 'Registro inválido en "routines".' };
+      return {
+        ok: false,
+        error: isEn
+          ? 'Invalid record in "routines".'
+          : 'Registro inválido en "routines".',
+      };
     }
     routineIds.add(r.id);
   }
@@ -242,7 +301,17 @@ export function parseAndValidateBackup(rawJson: string): BackupValidationResult 
     ) {
       return {
         ok: false,
-        error: 'Integridad rota: "routine_exercises" referencia una rutina inexistente.',
+        error: isEn
+          ? 'Broken integrity: "routine_exercises" references a non-existent routine.'
+          : 'Integridad rota: "routine_exercises" referencia una rutina inexistente.',
+      };
+    }
+    if (typeof re.exercise_id !== 'string' || !validExerciseIds.has(re.exercise_id)) {
+      return {
+        ok: false,
+        error: isEn
+          ? `Broken integrity: "routine_exercises" references an unknown exercise (${String(re.exercise_id)}).`
+          : `Integridad rota: "routine_exercises" referencia un ejercicio desconocido (${String(re.exercise_id)}).`,
       };
     }
   }
@@ -250,7 +319,24 @@ export function parseAndValidateBackup(rawJson: string): BackupValidationResult 
   const sessionIds = new Set<string>();
   for (const s of data.workout_sessions) {
     if (!isRecord(s) || typeof s.id !== 'string' || !s.id || typeof s.name !== 'string') {
-      return { ok: false, error: 'Registro inválido en "workout_sessions".' };
+      return {
+        ok: false,
+        error: isEn
+          ? 'Invalid record in "workout_sessions".'
+          : 'Registro inválido en "workout_sessions".',
+      };
+    }
+    if (
+      s.routine_id !== null &&
+      s.routine_id !== undefined &&
+      (typeof s.routine_id !== 'string' || !routineIds.has(s.routine_id))
+    ) {
+      return {
+        ok: false,
+        error: isEn
+          ? `Broken integrity: "workout_sessions" references a non-existent routine (${String(s.routine_id)}).`
+          : `Integridad rota: "workout_sessions" referencia una rutina inexistente (${String(s.routine_id)}).`,
+      };
     }
     sessionIds.add(s.id);
   }
@@ -265,7 +351,29 @@ export function parseAndValidateBackup(rawJson: string): BackupValidationResult 
     ) {
       return {
         ok: false,
-        error: 'Integridad rota: "workout_exercises" referencia una sesión inexistente.',
+        error: isEn
+          ? 'Broken integrity: "workout_exercises" references a non-existent session.'
+          : 'Integridad rota: "workout_exercises" referencia una sesión inexistente.',
+      };
+    }
+    if (typeof we.exercise_id !== 'string' || !validExerciseIds.has(we.exercise_id)) {
+      return {
+        ok: false,
+        error: isEn
+          ? `Broken integrity: "workout_exercises" references an unknown exercise (${String(we.exercise_id)}).`
+          : `Integridad rota: "workout_exercises" referencia un ejercicio desconocido (${String(we.exercise_id)}).`,
+      };
+    }
+    if (
+      we.substituted_from_id !== null &&
+      we.substituted_from_id !== undefined &&
+      (typeof we.substituted_from_id !== 'string' || !validExerciseIds.has(we.substituted_from_id))
+    ) {
+      return {
+        ok: false,
+        error: isEn
+          ? `Broken integrity: "workout_exercises" references an unknown substituted exercise (${String(we.substituted_from_id)}).`
+          : `Integridad rota: "workout_exercises" referencia un ejercicio sustituido desconocido (${String(we.substituted_from_id)}).`,
       };
     }
     workoutExIds.add(we.id);
@@ -280,7 +388,17 @@ export function parseAndValidateBackup(rawJson: string): BackupValidationResult 
     ) {
       return {
         ok: false,
-        error: 'Integridad rota: "workout_sets" referencia un ejercicio de sesión inexistente.',
+        error: isEn
+          ? 'Broken integrity: "workout_sets" references a non-existent workout exercise.'
+          : 'Integridad rota: "workout_sets" referencia un ejercicio de sesión inexistente.',
+      };
+    }
+    if (typeof st.exercise_id !== 'string' || !validExerciseIds.has(st.exercise_id)) {
+      return {
+        ok: false,
+        error: isEn
+          ? `Broken integrity: "workout_sets" references an unknown exercise (${String(st.exercise_id)}).`
+          : `Integridad rota: "workout_sets" referencia un ejercicio desconocido (${String(st.exercise_id)}).`,
       };
     }
   }

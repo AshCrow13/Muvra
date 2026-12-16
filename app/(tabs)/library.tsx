@@ -203,7 +203,11 @@ export default function LibraryScreen() {
               className="ml-2 flex-1 text-sm text-zinc-100"
             />
             {query.length > 0 && (
-              <Pressable onPress={() => setQuery('')}>
+              <Pressable
+                onPress={() => setQuery('')}
+                accessibilityRole="button"
+                accessibilityLabel={lang === 'en' ? 'Clear search' : 'Limpiar búsqueda'}
+              >
                 <X color="#71717A" size={16} />
               </Pressable>
             )}
@@ -382,7 +386,11 @@ export default function LibraryScreen() {
               <Text className="text-lg font-bold text-zinc-100">
                 {t('library.createTitle')}
               </Text>
-              <Pressable onPress={() => setShowCustomModal(false)}>
+              <Pressable
+                onPress={() => setShowCustomModal(false)}
+                accessibilityRole="button"
+                accessibilityLabel={lang === 'en' ? 'Close' : 'Cerrar'}
+              >
                 <X color="#A1A1AA" size={22} />
               </Pressable>
             </View>

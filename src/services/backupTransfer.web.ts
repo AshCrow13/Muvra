@@ -1,10 +1,14 @@
+import type { AppLanguage } from '@/domain/types';
+
 export const supportsFilePicker = true;
 
 export async function exportBackupFile(
   content: string,
   filename: string,
-  mimeType = 'application/json'
+  mimeType = 'application/json',
+  lang: AppLanguage = 'es'
 ): Promise<string> {
+  const isEn = lang === 'en';
   try {
     const g = globalThis as unknown as {
       document?: {
@@ -27,12 +31,16 @@ export async function exportBackupFile(
       a.download = filename;
       a.click();
       g.URL.revokeObjectURL(url);
-      return `Archivo ${filename} descargado.`;
+      return isEn
+        ? `File ${filename} downloaded.`
+        : `Archivo ${filename} descargado.`;
     }
   } catch {
     // fallback silencioso
   }
-  return 'Archivo generado; puedes copiarlo abajo.';
+  return isEn
+    ? 'File generated; you can copy it below.'
+    : 'Archivo generado; puedes copiarlo abajo.';
 }
 
 export async function pickBackupJsonFile(): Promise<string | null> {

@@ -201,9 +201,14 @@ export default function RoutinesHomeScreen() {
         rest_vibration_enabled: settings.rest_vibration_enabled ? 1 : 0,
       },
     });
-    importDatabaseBackup(payload);
-    loadSettings();
-    refresh();
+    try {
+      importDatabaseBackup(payload);
+      loadSettings();
+      refresh();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      showAlert(lang === 'en' ? 'Demo load failed' : 'Error al cargar demo', msg);
+    }
   };
 
   const completedWeekdays = new Set(
@@ -304,6 +309,12 @@ export default function RoutinesHomeScreen() {
               </Pressable>
               <Pressable
                 onPress={handleDiscardActive}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  lang === 'en'
+                    ? 'Discard active session'
+                    : 'Descartar sesión activa'
+                }
                 className="flex-row items-center justify-center rounded-xl bg-zinc-800 px-4 py-3"
               >
                 <Trash2 color="#EF4444" size={18} />
@@ -465,7 +476,11 @@ export default function RoutinesHomeScreen() {
                   {checkinRoutine?.name}
                 </Text>
               </View>
-              <Pressable onPress={() => setCheckinRoutine(null)}>
+              <Pressable
+                onPress={() => setCheckinRoutine(null)}
+                accessibilityRole="button"
+                accessibilityLabel={lang === 'en' ? 'Close' : 'Cerrar'}
+              >
                 <X color="#A1A1AA" size={22} />
               </Pressable>
             </View>

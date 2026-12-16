@@ -175,4 +175,58 @@ describe('backup serialization & validation', () => {
     const resRoutine = parseAndValidateBackup(serializeBackup(brokenRoutineEx));
     expect(resRoutine.ok).toBe(false);
   });
+
+  test('rechaza IDs inexistentes contra catálogo seed y sesiones con routine_id huérfano (MUV-02)', () => {
+    const unknownMuscle: BackupData = {
+      ...SAMPLE_DATA,
+      custom_exercise_muscles: [
+        {
+          ...SAMPLE_DATA.custom_exercise_muscles[0],
+          muscle_id: 'musculo_inexistente',
+        },
+      ],
+    };
+    expect(parseAndValidateBackup(serializeBackup(unknownMuscle)).ok).toBe(false);
+
+    const unknownRoutineExercise: BackupData = {
+      ...SAMPLE_DATA,
+      routine_exercises: [
+        {
+          ...SAMPLE_DATA.routine_exercises[0],
+          exercise_id: 'ejercicio_inexistente',
+        },
+      ],
+    };
+    expect(parseAndValidateBackup(serializeBackup(unknownRoutineExercise)).ok).toBe(false);
+
+    const orphanSessionRoutine: BackupData = {
+      ...SAMPLE_DATA,
+      workout_sessions: [
+        {
+          ...SAMPLE_DATA.workout_sessions[0],
+          routine_id: 'rutina_fantasma',
+        },
+      ],
+    };
+    expect(parseAndValidateBackup(serializeBackup(orphanSessionRoutine)).ok).toBe(false);
+
+    const unknownSetExercise: BackupData = {
+      ...SAMPLE_DATA,
+      workout_sets: [
+        {
+          ...SAMPLE_DATA.workout_sets[0],
+          exercise_id: 'ejercicio_inexistente',
+        },
+      ],
+    };
+    expect(parseAndValidateBackup(serializeBackup(unknownSetExercise)).ok).toBe(false);
+  });
+
+  test('soporta mensajes de error en inglés cuando lang="en" (MUV-05)', () => {
+    const res = parseAndValidateBackup('{mal', 'en');
+    expect(res.ok).toBe(false);
+    if (!res.ok) {
+      expect(res.error).toContain('valid JSON');
+    }
+  });
 });

@@ -58,6 +58,7 @@ export function ExerciseVisualCard({
       <Pressable
         onPress={() => setFrameIndex((prev) => (prev + 1) % Math.max(1, frames.length))}
         className="items-center justify-center"
+        accessibilityRole="button"
         accessibilityLabel={isEn ? 'Toggle exercise pose' : 'Alternar pose de ejercicio'}
       >
         {currentSource ? (

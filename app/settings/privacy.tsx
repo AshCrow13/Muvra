@@ -7,7 +7,7 @@ import { useTranslation } from '@/i18n/useTranslation';
 
 export default function PrivacyScreen() {
   const router = useRouter();
-  const { t } = useTranslation();
+  const { lang, t } = useTranslation();
   const sections = [
     { title: t('privacy.sec1Title'), body: t('privacy.sec1Body') },
     { title: t('privacy.sec2Title'), body: t('privacy.sec2Body') },
@@ -20,6 +20,8 @@ export default function PrivacyScreen() {
       <View className="flex-row items-center gap-3 px-4 py-3">
         <Pressable
           onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel={lang === 'en' ? 'Go back' : 'Volver'}
           className="rounded-xl border border-zinc-800 bg-zinc-900 p-2"
         >
           <ArrowLeft color="#A1A1AA" size={20} />

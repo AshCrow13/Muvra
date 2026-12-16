@@ -192,6 +192,8 @@ export default function RoutineDetailScreen() {
         <View className="flex-row items-center gap-3">
           <Pressable
             onPress={() => router.back()}
+            accessibilityRole="button"
+            accessibilityLabel={lang === 'en' ? 'Go back' : 'Volver'}
             className="rounded-xl border border-zinc-800 bg-zinc-900 p-2"
           >
             <ArrowLeft color="#A1A1AA" size={20} />
@@ -203,6 +205,8 @@ export default function RoutineDetailScreen() {
         {!isNew && (
           <Pressable
             onPress={handleDelete}
+            accessibilityRole="button"
+            accessibilityLabel={lang === 'en' ? 'Delete routine' : 'Eliminar rutina'}
             className="rounded-xl border border-zinc-800 bg-zinc-900 p-2"
           >
             <Trash2 color="#EF4444" size={20} />
@@ -307,12 +311,20 @@ export default function RoutineDetailScreen() {
                     <View className="flex-row items-center gap-1">
                       <Pressable
                         onPress={() => moveItem(idx, -1)}
+                        accessibilityRole="button"
+                        accessibilityLabel={
+                          lang === 'en' ? 'Move exercise up' : 'Subir ejercicio'
+                        }
                         className="rounded-lg bg-zinc-800 p-1.5"
                       >
                         <ArrowUp color="#A1A1AA" size={16} />
                       </Pressable>
                       <Pressable
                         onPress={() => moveItem(idx, 1)}
+                        accessibilityRole="button"
+                        accessibilityLabel={
+                          lang === 'en' ? 'Move exercise down' : 'Bajar ejercicio'
+                        }
                         className="rounded-lg bg-zinc-800 p-1.5"
                       >
                         <ArrowDown color="#A1A1AA" size={16} />
@@ -322,6 +334,10 @@ export default function RoutineDetailScreen() {
                           setItems((prev) =>
                             normalizeSupersetGroups(prev.filter((_, i) => i !== idx))
                           )
+                        }
+                        accessibilityRole="button"
+                        accessibilityLabel={
+                          lang === 'en' ? 'Remove exercise' : 'Quitar ejercicio'
                         }
                         className="rounded-lg bg-zinc-800 p-1.5"
                       >

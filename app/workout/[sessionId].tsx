@@ -18,6 +18,10 @@ import { evaluateExerciseProgression } from '@/domain/progression';
 import { formatCountdown } from '@/domain/restTimer';
 import { matchesExerciseQuery } from '@/domain/search';
 import {
+  parseNonNegativeFloatInput,
+  parseNonNegativeIntInput,
+} from '@/domain/setInput';
+import {
   getDiscomfortSafetyNote,
   rankExerciseSubstitutes,
 } from '@/domain/substitution';
@@ -77,6 +81,7 @@ export default function ActiveWorkoutScreen() {
   );
 
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [notFound, setNotFound] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [catalog, setCatalog] = useState<ExerciseModel[]>([]);
@@ -91,9 +96,12 @@ export default function ActiveWorkoutScreen() {
   const [updateRoutineToo, setUpdateRoutineToo] = useState(false);
 
   useEffect(() => {
-    if (sessionId) {
-      loadSession(sessionId);
+    if (!sessionId) {
+      setNotFound(true);
+      return;
     }
+    const found = loadSession(sessionId);
+    setNotFound(!found);
     setCatalog(listExercises());
   }, [sessionId, loadSession]);
 
@@ -120,6 +128,30 @@ export default function ActiveWorkoutScreen() {
   }, [subTarget, session, catalog, settings.available_equipment, lang]);
 
   if (!session) {
+    if (notFound) {
+      return (
+        <SafeAreaView className="flex-1 items-center justify-center bg-zinc-950 px-6">
+          <Text className="text-center text-lg font-bold text-zinc-100">
+            {isEn ? 'Session not found' : 'Sesión no encontrada'}
+          </Text>
+          <Text className="mt-2 text-center text-sm text-zinc-400">
+            {isEn
+              ? 'This workout session no longer exists or was discarded.'
+              : 'Esta sesión de entrenamiento ya no existe o fue descartada.'}
+          </Text>
+          <Pressable
+            onPress={() => router.replace('/(tabs)')}
+            accessibilityRole="button"
+            accessibilityLabel={isEn ? 'Back to routines' : 'Volver a rutinas'}
+            className="mt-6 rounded-xl bg-emerald-600 px-5 py-3"
+          >
+            <Text className="text-sm font-bold text-white">
+              {isEn ? 'Back to routines' : 'Volver a rutinas'}
+            </Text>
+          </Pressable>
+        </SafeAreaView>
+      );
+    }
     return (
       <SafeAreaView className="flex-1 items-center justify-center bg-zinc-950">
         <Text className="text-zinc-300">
@@ -298,6 +330,10 @@ export default function ActiveWorkoutScreen() {
                   </Pressable>
                   <Pressable
                     onPress={() => removeExercise(item.id)}
+                    accessibilityRole="button"
+                    accessibilityLabel={
+                      isEn ? 'Remove exercise' : 'Quitar ejercicio'
+                    }
                     className="rounded-lg bg-zinc-800 p-1.5"
                   >
                     <Trash2 color="#EF4444" size={16} />
@@ -409,14 +445,9 @@ export default function ActiveWorkoutScreen() {
                           placeholder="45"
                           placeholderTextColor="#71717A"
                           onChangeText={(text) => {
-                            const trimmed = text.trim();
-                            if (!trimmed) {
-                              updateSetValues(s.id, { duration_seconds: null });
-                              return;
-                            }
-                            const val = Number.parseInt(trimmed, 10);
-                            if (Number.isFinite(val)) {
-                              updateSetValues(s.id, { duration_seconds: val });
+                            const parsed = parseNonNegativeIntInput(text);
+                            if (parsed !== undefined) {
+                              updateSetValues(s.id, { duration_seconds: parsed });
                             }
                           }}
                           className="h-9 flex-1 rounded-lg bg-zinc-800 text-center text-sm font-bold text-zinc-100"
@@ -432,18 +463,13 @@ export default function ActiveWorkoutScreen() {
                             placeholder="0"
                             placeholderTextColor="#71717A"
                             onChangeText={(text) => {
-                              const trimmed = text.trim();
-                              if (!trimmed) {
+                              const parsed = parseNonNegativeFloatInput(text);
+                              if (parsed === null) {
                                 updateSetValues(s.id, { weight_kg: null });
-                                return;
-                              }
-                              const raw = Number.parseFloat(
-                                trimmed.replace(',', '.')
-                              );
-                              if (Number.isFinite(raw)) {
+                              } else if (parsed !== undefined) {
                                 updateSetValues(s.id, {
                                   weight_kg: fromDisplayWeight(
-                                    raw,
+                                    parsed,
                                     settings.weight_unit
                                   ),
                                 });
@@ -458,14 +484,9 @@ export default function ActiveWorkoutScreen() {
                             placeholder="10"
                             placeholderTextColor="#71717A"
                             onChangeText={(text) => {
-                              const trimmed = text.trim();
-                              if (!trimmed) {
-                                updateSetValues(s.id, { reps: null });
-                                return;
-                              }
-                              const val = Number.parseInt(trimmed, 10);
-                              if (Number.isFinite(val)) {
-                                updateSetValues(s.id, { reps: val });
+                              const parsed = parseNonNegativeIntInput(text);
+                              if (parsed !== undefined) {
+                                updateSetValues(s.id, { reps: parsed });
                               }
                             }}
                             className="h-9 flex-1 rounded-lg bg-zinc-800 text-center text-sm font-bold text-zinc-100"
@@ -492,7 +513,7 @@ export default function ActiveWorkoutScreen() {
                           {s.set_type === 'warmup'
                             ? '—'
                             : s.rir === null
-                              ? '2'
+                              ? '—'
                               : s.rir >= 4
                                 ? '4+'
                                 : String(s.rir)}
@@ -506,6 +527,16 @@ export default function ActiveWorkoutScreen() {
                             item.default_rest_seconds,
                             itemDisplayName
                           )
+                        }
+                        accessibilityRole="button"
+                        accessibilityLabel={
+                          s.is_completed
+                            ? isEn
+                              ? 'Mark set incomplete'
+                              : 'Desmarcar serie completada'
+                            : isEn
+                              ? 'Complete set'
+                              : 'Completar serie'
                         }
                         className={`h-9 w-11 items-center justify-center rounded-lg ${
                           s.is_completed ? 'bg-emerald-600' : 'bg-zinc-700'
@@ -564,7 +595,11 @@ export default function ActiveWorkoutScreen() {
             <Text className="text-lg font-bold text-zinc-100">
               {t('routine.pickerTitle')}
             </Text>
-            <Pressable onPress={() => setPickerOpen(false)}>
+            <Pressable
+              onPress={() => setPickerOpen(false)}
+              accessibilityRole="button"
+              accessibilityLabel={isEn ? 'Close' : 'Cerrar'}
+            >
               <X color="#A1A1AA" size={24} />
             </Pressable>
           </View>
@@ -619,7 +654,11 @@ export default function ActiveWorkoutScreen() {
                   {t('common.replace')}: {subTarget?.exerciseName}
                 </Text>
               </View>
-              <Pressable onPress={() => setSubTarget(null)}>
+              <Pressable
+                onPress={() => setSubTarget(null)}
+                accessibilityRole="button"
+                accessibilityLabel={isEn ? 'Close' : 'Cerrar'}
+              >
                 <X color="#A1A1AA" size={22} />
               </Pressable>
             </View>

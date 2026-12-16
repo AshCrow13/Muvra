@@ -25,7 +25,7 @@ interface ActiveWorkoutState {
   session: WorkoutSessionDetail | null;
   previousByExerciseId: Record<string, WorkoutSetModel[]>;
   recentSessionsByExerciseId: Record<string, WorkoutSetModel[][]>;
-  loadSession: (sessionId: string) => void;
+  loadSession: (sessionId: string) => boolean;
   addExercise: (exerciseId: string) => void;
   removeExercise: (workoutExerciseId: string) => void;
   substituteExercise: (
@@ -68,7 +68,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
         previousByExerciseId: {},
         recentSessionsByExerciseId: {},
       });
-      return;
+      return false;
     }
 
     const prevMap: Record<string, WorkoutSetModel[]> = {};
@@ -94,6 +94,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>((set, get) => ({
       previousByExerciseId: prevMap,
       recentSessionsByExerciseId: recentMap,
     });
+    return true;
   },
 
   addExercise: (exerciseId) => {

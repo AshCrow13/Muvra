@@ -49,6 +49,7 @@ export const useRestTimerStore = create<RestTimerState>((set, get) => ({
     const newId = await scheduleRestNotification(endsAt, {
       sound: settings.rest_sound_enabled,
       exerciseLabel,
+      lang: settings.language,
     });
 
     if (get().restEndsAt === endsAt) {
@@ -90,6 +91,7 @@ export const useRestTimerStore = create<RestTimerState>((set, get) => ({
     const newId = await scheduleRestNotification(nextEndsAt, {
       sound: settings.rest_sound_enabled,
       exerciseLabel,
+      lang: settings.language,
     });
 
     if (get().restEndsAt === nextEndsAt) {
