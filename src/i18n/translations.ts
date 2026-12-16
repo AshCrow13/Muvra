@@ -45,6 +45,10 @@ export const es = {
   'home.emptyRoutinesBody':
     'Explora un plan predefinido o crea tu primera rutina personalizada para empezar a entrenar.',
   'home.explorePlans': 'Explorar planes',
+  'home.demoBannerTitle': '¿Quieres probar la app al instante?',
+  'home.demoBannerDesc':
+    'Carga 3 rutinas (Push/Pull/Legs) y 6 sesiones recientes para ver el mapa muscular, calendario y gráficas.',
+  'home.demoBannerBtn': 'Cargar datos demo',
   'home.freeWorkout': 'Entrenamiento libre',
   'home.editRoutine': 'Editar',
   'home.deleteRoutineTitle': 'Eliminar rutina',
@@ -272,6 +276,14 @@ export const es = {
   'settings.backupCopied': 'JSON generado abajo. Puedes copiarlo o guardarlo.',
   'settings.backupPreviewInfo':
     'Válido: {{routines}} rutinas, {{sessions}} sesiones, {{sets}} series, {{custom}} ejercicios custom.',
+  'settings.demoTitle': 'Datos de demostración',
+  'settings.demoDesc':
+    'Carga 3 rutinas Push/Pull/Legs y 6 sesiones recientes para explorar el mapa corporal 96h, volumen y progreso.',
+  'settings.demoBtn': 'Cargar datos demo',
+  'settings.demoConfirmTitle': 'Cargar datos de demostración',
+  'settings.demoConfirmBody':
+    'Se reemplazarán tus rutinas y sesiones actuales por 3 rutinas Push/Pull/Legs y 6 sesiones completadas de ejemplo.',
+  'settings.demoSuccess': 'Datos de demostración cargados correctamente.',
   'settings.aboutTitle': 'Privacidad y licencias',
   'settings.privacyLink': 'Política de privacidad (100% offline)',
   'settings.licensesLink': 'Licencias open source y créditos',
@@ -351,6 +363,10 @@ export const en: Record<TranslationKey, string> = {
   'home.emptyRoutinesBody':
     'Import a predefined plan or create your own custom routine to start training.',
   'home.explorePlans': 'Explore plans',
+  'home.demoBannerTitle': 'Want to try the app right away?',
+  'home.demoBannerDesc':
+    'Load 3 routines (Push/Pull/Legs) and 6 recent sessions to populate the muscle map, calendar, and charts.',
+  'home.demoBannerBtn': 'Load demo data',
   'home.freeWorkout': 'Free workout',
   'home.editRoutine': 'Edit',
   'home.deleteRoutineTitle': 'Delete routine',
@@ -579,6 +595,14 @@ export const en: Record<TranslationKey, string> = {
   'settings.backupCopied': 'JSON generated below. You can copy or save it.',
   'settings.backupPreviewInfo':
     'Valid: {{routines}} routines, {{sessions}} sessions, {{sets}} sets, {{custom}} custom exercises.',
+  'settings.demoTitle': 'Demo data',
+  'settings.demoDesc':
+    'Load 3 Push/Pull/Legs routines and 6 recent sessions to explore the 96h body map, volume, and progress charts.',
+  'settings.demoBtn': 'Load demo data',
+  'settings.demoConfirmTitle': 'Load demo data',
+  'settings.demoConfirmBody':
+    'Your current routines and sessions will be replaced with 3 sample Push/Pull/Legs routines and 6 completed sessions.',
+  'settings.demoSuccess': 'Demo data loaded successfully.',
   'settings.aboutTitle': 'Privacy & licenses',
   'settings.privacyLink': 'Privacy policy (100% offline)',
   'settings.licensesLink': 'Open source licenses & credits',

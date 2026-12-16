@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ChevronRight, Download, Upload, X } from 'lucide-react-native';
+import { ChevronRight, Download, Sparkles, Upload, X } from 'lucide-react-native';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -10,6 +10,7 @@ import {
 import { listCompletedSetsForCsvExport } from '@/db/repositories/workoutRepository';
 import { parseAndValidateBackup } from '@/domain/backup';
 import { buildWorkoutHistoryCsv } from '@/domain/csvExport';
+import { buildDemoBackupPayload } from '@/domain/demoData';
 import { fromDisplayWeight, toDisplayWeight } from '@/domain/units';
 import { useTranslation } from '@/i18n/useTranslation';
 import {
@@ -91,6 +92,33 @@ export default function SettingsScreen() {
         showAlert(t('settings.backupSuccess'), t('settings.backupSuccess'));
       },
       t('settings.backupRestoreBtn')
+    );
+  };
+
+  const handleLoadDemoData = () => {
+    confirmAction(
+      t('settings.demoConfirmTitle'),
+      t('settings.demoConfirmBody'),
+      () => {
+        const payload = buildDemoBackupPayload({
+          language: lang,
+          currentSettings: {
+            weight_unit: settings.weight_unit,
+            language: settings.language,
+            default_rest_seconds: settings.default_rest_seconds,
+            recovery_factor: settings.recovery_factor,
+            current_bodyweight_kg: settings.current_bodyweight_kg,
+            body_map_gender: settings.body_map_gender,
+            available_equipment: JSON.stringify(settings.available_equipment),
+            rest_sound_enabled: settings.rest_sound_enabled ? 1 : 0,
+            rest_vibration_enabled: settings.rest_vibration_enabled ? 1 : 0,
+          },
+        });
+        importDatabaseBackup(payload);
+        loadSettings();
+        showAlert(t('settings.demoTitle'), t('settings.demoSuccess'));
+      },
+      t('settings.demoBtn')
     );
   };
 
@@ -415,6 +443,18 @@ export default function SettingsScreen() {
               {t('settings.csvExportBtn')}
             </Text>
           </Pressable>
+          <View className="mt-3 border-t border-zinc-800 pt-3">
+            <Text className="text-xs text-zinc-400">{t('settings.demoDesc')}</Text>
+            <Pressable
+              onPress={handleLoadDemoData}
+              className="mt-2 flex-row items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 py-2.5 active:bg-emerald-500/20"
+            >
+              <Sparkles color="#10B981" size={15} />
+              <Text className="text-xs font-bold text-emerald-400">
+                {t('settings.demoBtn')}
+              </Text>
+            </Pressable>
+          </View>
         </View>
 
         <View className="mt-4 rounded-2xl border border-zinc-800 bg-zinc-900 p-4">

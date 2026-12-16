@@ -13,6 +13,7 @@ import {
 import React, { useCallback, useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { importDatabaseBackup } from '@/db/repositories/backupRepository';
 import { listExercises } from '@/db/repositories/exerciseRepository';
 import {
   getRoutineWithExercises,
@@ -44,12 +45,16 @@ import {
   type EnergyLevel,
 } from '@/domain/checkin';
 import { checkDeloadAdvisory } from '@/domain/progression';
+import { buildDemoBackupPayload } from '@/domain/demoData';
 import { useTranslation } from '@/i18n/useTranslation';
+import { useSettingsStore } from '@/store/settingsStore';
 import { confirmAction, showAlert } from '@/utils/confirm';
 
 export default function RoutinesHomeScreen() {
   const router = useRouter();
   const { lang, t, exerciseName } = useTranslation();
+  const settings = useSettingsStore((s) => s.settings);
+  const loadSettings = useSettingsStore((s) => s.loadSettings);
   const [activeSession, setActiveSession] = useState<ActiveSessionSummary | null>(null);
   const [routines, setRoutines] = useState<RoutineSummary[]>([]);
   const [weekSessions, setWeekSessions] = useState<CalendarSessionItem[]>([]);
@@ -179,6 +184,26 @@ export default function RoutinesHomeScreen() {
       },
       t('workout.discardConfirm')
     );
+  };
+
+  const handleLoadDemoData = () => {
+    const payload = buildDemoBackupPayload({
+      language: lang,
+      currentSettings: {
+        weight_unit: settings.weight_unit,
+        language: settings.language,
+        default_rest_seconds: settings.default_rest_seconds,
+        recovery_factor: settings.recovery_factor,
+        current_bodyweight_kg: settings.current_bodyweight_kg,
+        body_map_gender: settings.body_map_gender,
+        available_equipment: JSON.stringify(settings.available_equipment),
+        rest_sound_enabled: settings.rest_sound_enabled ? 1 : 0,
+        rest_vibration_enabled: settings.rest_vibration_enabled ? 1 : 0,
+      },
+    });
+    importDatabaseBackup(payload);
+    loadSettings();
+    refresh();
   };
 
   const completedWeekdays = new Set(
@@ -356,6 +381,25 @@ export default function RoutinesHomeScreen() {
               <Text className="text-sm text-zinc-300">
                 {t('home.emptyRoutinesBody')}
               </Text>
+              {weekSessions.length === 0 && (
+                <View className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3">
+                  <Text className="text-xs font-bold text-emerald-400">
+                    {t('home.demoBannerTitle')}
+                  </Text>
+                  <Text className="mt-1 text-xs text-zinc-400">
+                    {t('home.demoBannerDesc')}
+                  </Text>
+                  <Pressable
+                    onPress={handleLoadDemoData}
+                    className="mt-2.5 flex-row items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-600/20 py-2 active:bg-emerald-600/30"
+                  >
+                    <Sparkles color="#10B981" size={14} />
+                    <Text className="text-xs font-bold text-emerald-300">
+                      {t('home.demoBannerBtn')}
+                    </Text>
+                  </Pressable>
+                </View>
+              )}
             </View>
           ) : (
             <View className="mt-3 gap-2.5">
