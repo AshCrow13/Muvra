@@ -108,6 +108,7 @@ npx expo start --android
 npm run check
 
 # 4. Otros scripts de mantenimiento
+npm run build:web          # Exporta bundle web estático en dist/ (compatible con Cloudflare Pages)
 npm run brand:build        # Regenera los 6 iconos/splash PNG desde art/brand/*.svg
 npm run db:generate        # Genera migraciones SQL de Drizzle ORM
 

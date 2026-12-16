@@ -108,6 +108,7 @@ npx expo start --android
 npm run check
 
 # 4. Maintenance scripts
+npm run build:web          # Export static web bundle to dist/ (Cloudflare Pages compatible)
 npm run brand:build        # Regenerate the 6 brand PNGs from art/brand/*.svg
 npm run db:generate        # Generate Drizzle ORM SQL migrations
 
