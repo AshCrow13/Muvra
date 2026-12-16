@@ -1,0 +1,211 @@
+[
+  {
+    "id": "front_plank",
+    "name": "Front Plank",
+    "name_es": "Plancha abdominal frontal",
+    "force": "static",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "duration",
+    "movement_pattern": "core",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.8,
+    "instructions": [
+      "Apoya los antebrazos en el suelo con los codos bajo los hombros y extiende las piernas apoyando las puntas de los pies.",
+      "Alinea cabeza, tronco y pelvis contrayendo abdomen y glúteos para evitar que la cadera caiga.",
+      "Mantén la posición el tiempo objetivo respirando de forma continua y controlada sin bloquear la respiración."
+    ],
+    "common_mistakes": [
+      "Hundir la zona lumbar → activa glúteos y abdomen llevando el ombligo ligeramente hacia adentro.",
+      "Elevar demasiado la cadera → busca una línea recta desde los hombros hasta los tobillos."
+    ],
+    "images": ["front_plank/0.webp", "front_plank/1.webp"],
+    "muscles": [
+      { "muscle_id": "abdominals", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "shoulders", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "side_plank",
+    "name": "Side Plank",
+    "name_es": "Plancha lateral",
+    "force": "static",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "duration",
+    "movement_pattern": "core",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.8,
+    "instructions": [
+      "Recuéstate de lado apoyando el antebrazo con el codo exactamente debajo del hombro y los pies apilados o escalonados.",
+      "Eleva la cadera hasta formar una línea recta lateral desde la cabeza hasta los pies manteniendo el abdomen firme.",
+      "Sostén el tiempo indicado respirando de manera fluida y luego cambia de lado."
+    ],
+    "common_mistakes": [
+      "Dejar caer la cadera hacia el suelo → empuja el antebrazo contra el piso manteniendo el costado elevado.",
+      "Rotar el torso hacia adelante → mantén hombros y caderas alineados en el plano lateral."
+    ],
+    "images": ["side_plank/0.webp", "side_plank/1.webp"],
+    "muscles": [
+      { "muscle_id": "abdominals", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "abductors", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "dead_bug",
+    "name": "Dead Bug",
+    "name_es": "Bicho muerto (Dead bug)",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "core",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.75,
+    "instructions": [
+      "Acuéstate boca arriba con brazos extendidos al techo, caderas y rodillas flexionadas a 90° y zona lumbar pegada al suelo.",
+      "Exhala suavemente y extiende de forma controlada brazo y pierna contrarios hacia el suelo sin despegar la espalda baja.",
+      "Regresa al centro inhalando y repite alternando el otro lado manteniendo el abdomen estable."
+    ],
+    "common_mistakes": [
+      "Arquear la zona lumbar al bajar la pierna → reduce el recorrido de la pierna hasta donde mantengas la espalda pegada.",
+      "Mover extremidades muy rápido sin control → realiza cada extensión de manera lenta y coordinada."
+    ],
+    "images": ["dead_bug/0.webp", "dead_bug/1.webp"],
+    "muscles": [
+      { "muscle_id": "abdominals", "role": "primary", "activation_factor": 1.0 }
+    ]
+  },
+  {
+    "id": "hanging_leg_raise",
+    "name": "Hanging Leg Raise",
+    "name_es": "Elevación de piernas colgado",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "core",
+    "load_input_mode": "total",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 1.25,
+    "fatigue_multiplier": 0.95,
+    "instructions": [
+      "Cuélgate de una barra firme con agarre prono al ancho de hombros, abdomen activo y cuerpo quieto.",
+      "Exhala y eleva las piernas (extendidas o con rodillas flexionadas) enrollando ligeramente la pelvis hacia arriba al final.",
+      "Desciende de manera controlada (~2–3 s) evitando balancear el torso hacia atrás."
+    ],
+    "common_mistakes": [
+      "Balancear el cuerpo para tomar impulso → haz una breve pausa abajo antes de la siguiente repetición.",
+      "Subir solo flexionando la cadera sin enroscar la pelvis → lleva la pelvis hacia las costillas en la parte alta."
+    ],
+    "images": ["hanging_leg_raise/0.webp", "hanging_leg_raise/1.webp"],
+    "muscles": [
+      { "muscle_id": "abdominals", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "forearms", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "cable_crunch",
+    "name": "Kneeling Cable Crunch",
+    "name_es": "Encogimiento abdominal en polea alta",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "core",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.85,
+    "instructions": [
+      "Arrodíllate frente a la polea alta sujetando la cuerda a los lados de la cabeza con la cadera fija.",
+      "Exhala mientras flexionas la columna acercando las costillas hacia la pelvis sin sentarte sobre los talones.",
+      "Regresa de forma controlada (~2–3 s) extendiendo el torso hasta sentir estiramiento abdominal."
+    ],
+    "common_mistakes": [
+      "Mover la cadera atrás y adelante usando los flexores de cadera → fija los muslos verticales y flexiona solo el tronco.",
+      "Tirar de la cuerda con los brazos → mantén las manos fijas junto a las sienes."
+    ],
+    "images": ["cable_crunch/0.webp", "cable_crunch/1.webp"],
+    "muscles": [
+      { "muscle_id": "abdominals", "role": "primary", "activation_factor": 1.0 }
+    ]
+  },
+  {
+    "id": "pallof_press",
+    "name": "Cable Pallof Press",
+    "name_es": "Press Pallof antirrotación en polea",
+    "force": "static",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "core",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 1.25,
+    "fatigue_multiplier": 0.8,
+    "instructions": [
+      "Colócate de lado frente a una polea ajustada a la altura del esternón, sujeta el agarre con ambas manos frente al pecho y aléjate un paso.",
+      "Con rodillas semiflexionadas y glúteos activos, exhala y empuja el agarre recto hacia adelante resistiendo que el cable rote tu torso.",
+      "Sostén un instante al frente, inhala regresando las manos al pecho con control y repite antes de cambiar de lado."
+    ],
+    "common_mistakes": [
+      "Dejar que los hombros giren hacia la polea → alinea el esternón y la cadera siempre al frente.",
+      "Encoger los hombros hacia las orejas → mantenlos relajados y abajo."
+    ],
+    "images": ["pallof_press/0.webp", "pallof_press/1.webp"],
+    "muscles": [
+      { "muscle_id": "abdominals", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "shoulders", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "ab_wheel_rollout",
+    "name": "Ab Wheel Rollout",
+    "name_es": "Rueda abdominal (Ab wheel)",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "other",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "core",
+    "load_input_mode": "total",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 1.0,
+    "instructions": [
+      "Arrodíllate sobre una colchoneta sujetando la rueda abdominal con brazos extendidos, glúteos contraídos y pelvis ligeramente basculada.",
+      "Inhala y rueda hacia adelante de manera controlada (~2–3 s) llevando brazos y cadera juntos sin dejar caer la zona lumbar.",
+      "Exhala y regresa traccionando con el abdomen y los dorsales hasta volver sobre las rodillas."
+    ],
+    "common_mistakes": [
+      "Arquear la zona lumbar al llegar al punto más lejano → acorta la distancia hasta donde controles la pelvis.",
+      "Empujar solo la cadera atrás doblando los brazos → mantén los brazos firmes y mueve el cuerpo en bloque."
+    ],
+    "images": ["ab_wheel_rollout/0.webp", "ab_wheel_rollout/1.webp"],
+    "muscles": [
+      { "muscle_id": "abdominals", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "lats", "role": "secondary", "activation_factor": 0.25 },
+      { "muscle_id": "shoulders", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  }
+]

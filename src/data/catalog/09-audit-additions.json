@@ -1,0 +1,187 @@
+[
+  {
+    "id": "banded_clamshell",
+    "name": "Banded Clamshell",
+    "name_es": "Apertura lateral de cadera con banda (Clamshell)",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "bands",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "isolation_lower",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.75,
+    "instructions": [
+      "Coloca una minibanda elástica alrededor de los muslos justo encima de las rodillas y acuéstate de lado con rodillas flexionadas a ~45°.",
+      "Mantén los tobillos juntos, el abdomen firme y la pelvis alineada sin rodar hacia atrás.",
+      "Abre la rodilla superior hacia el techo exhalando y contrayendo la zona lateral del glúteo durante 1 segundo.",
+      "Desciende de forma controlada (~2 s) manteniendo ligera tensión continua en la banda."
+    ],
+    "common_mistakes": [
+      "Rotar toda la pelvis hacia atrás para abrir más la rodilla → mantén la cadera perpendicular al suelo.",
+      "Separar los pies al elevar la rodilla → conserva los talones unidos como bisagra."
+    ],
+    "images": ["banded_clamshell/0.webp", "banded_clamshell/1.webp"],
+    "muscles": [
+      { "muscle_id": "abductors", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "side_lying_hip_abduction",
+    "name": "Side-Lying Hip Abduction",
+    "name_es": "Abducción lateral de cadera tumbado",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "isolation_lower",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.7,
+    "instructions": [
+      "Acuéstate de lado con el cuerpo alineado, la pierna inferior ligeramente flexionada para estabilidad y la superior extendida.",
+      "Activa el abdomen y mantén los dedos del pie superior apuntando al frente (evitando rotar hacia el techo).",
+      "Eleva la pierna superior lateralmente (~30–40°) exhalando y sintiendo el trabajo en el costado de la cadera.",
+      "Desciende de forma controlada (~2 s) sin dejar caer la pierna ni mover la zona lumbar."
+    ],
+    "common_mistakes": [
+      "Girar la punta del pie hacia arriba usando los flexores de cadera → mantén el pie horizontal o levemente neutro.",
+      "Subir demasiado doblando la cintura → detén la elevación antes de inclinar la pelvis."
+    ],
+    "images": ["side_lying_hip_abduction/0.webp", "side_lying_hip_abduction/1.webp"],
+    "muscles": [
+      { "muscle_id": "abductors", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "copenhagen_adductor_plank",
+    "name": "Copenhagen Adductor Plank",
+    "name_es": "Plancha Copenhague de aductores",
+    "force": "static",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "duration",
+    "movement_pattern": "isolation_lower",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.9,
+    "instructions": [
+      "Colócate de lado apoyando el antebrazo en el suelo (codo bajo el hombro) y apoya la cara interna de la rodilla o tobillo superior sobre un banco firme.",
+      "Eleva la cadera formando una línea recta de cabeza a tobillo manteniendo el abdomen firme.",
+      "Sostén la posición el tiempo objetivo respirando de forma controlada, presionando el banco con la cara interna de la pierna superior."
+    ],
+    "common_mistakes": [
+      "Dejar caer la cadera hacia el suelo → empuja activamente con el codo y el aductor para mantener la línea recta.",
+      "Usar palanca larga desde el inicio si cuesta mantener la postura → apoya la rodilla sobre el banco antes de progresar al tobillo."
+    ],
+    "images": ["copenhagen_adductor_plank/0.webp", "copenhagen_adductor_plank/1.webp"],
+    "muscles": [
+      { "muscle_id": "adductors", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "abdominals", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "superman_hold",
+    "name": "Isometric Superman Hold",
+    "name_es": "Extensión lumbar isométrica en suelo (Superman)",
+    "force": "static",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "duration",
+    "movement_pattern": "core",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.8,
+    "instructions": [
+      "Acuéstate boca abajo sobre una colchoneta con los brazos extendidos al frente, piernas estiradas y mirada hacia el suelo.",
+      "Contrae glúteos y espalda baja para despegar suavemente pecho, brazos y muslos unos centímetros del suelo.",
+      "Sostén la postura el tiempo objetivo respirando con fluidez y evitando tensionar el cuello."
+    ],
+    "common_mistakes": [
+      "Mirar hacia adelante hiperextendiendo el cuello → mantén la cabeza neutra mirando la colchoneta.",
+      "Subir con tirones bruscos → eleva de forma gradual buscando alargar el cuerpo."
+    ],
+    "images": ["superman_hold/0.webp", "superman_hold/1.webp"],
+    "muscles": [
+      { "muscle_id": "lower back", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "hamstrings", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "kettlebell_one_arm_row",
+    "name": "Single-Arm Kettlebell Row",
+    "name_es": "Remo unilateral con kettlebell",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "kettlebells",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "pull_horizontal",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 2.0,
+    "fatigue_multiplier": 1.0,
+    "instructions": [
+      "Apoya una mano y rodilla sobre un banco (o adopta postura escalonada apoyando la mano libre en el banco) con la espalda neutra.",
+      "Toma la kettlebell con la mano libre manteniendo el brazo extendido y el hombro estable.",
+      "Tira llevando el codo hacia la cadera exhalando y contrayendo el dorsal al final del recorrido.",
+      "Desciende de forma controlada (~2–3 s) estirando el dorsal sin rotar el tronco."
+    ],
+    "common_mistakes": [
+      "Girar los hombros para subir más peso → mantén el torso paralelo al suelo durante toda la serie.",
+      "Tirar solo con el brazo llevando la pesa hacia el pecho → dirige el codo hacia atrás en diagonal hacia la cadera."
+    ],
+    "images": ["kettlebell_one_arm_row/0.webp", "kettlebell_one_arm_row/1.webp"],
+    "muscles": [
+      { "muscle_id": "lats", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "middle back", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "biceps", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "forearms", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "isometric_neck_lateral_flexion",
+    "name": "Gentle Isometric Neck Lateral Hold",
+    "name_es": "Isométrico lateral suave de cuello",
+    "force": "static",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "duration",
+    "movement_pattern": "isolation_upper",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.7,
+    "instructions": [
+      "Siéntate o ponte de pie con postura erguida, hombros relajados y columna cervical completamente neutra.",
+      "Coloca la palma de una mano suavemente sobre el lateral de la cabeza por encima de la oreja.",
+      "Aplica una presión manual suave y submáxima resistiendo con el cuello sin permitir movimiento lateral, respirando normal y alternando ambos lados."
+    ],
+    "common_mistakes": [
+      "Aplicar fuerza excesiva o movimientos bruscos → utiliza presión suave y controlada (~30–40% de esfuerzo).",
+      "Elevar el hombro del lado que presiona → mantén ambos hombros relajados y abajo."
+    ],
+    "images": ["isometric_neck_lateral_flexion/0.webp", "isometric_neck_lateral_flexion/1.webp"],
+    "muscles": [
+      { "muscle_id": "neck", "role": "primary", "activation_factor": 1.0 }
+    ]
+  }
+]

@@ -1,0 +1,562 @@
+[
+  {
+    "id": "barbell_back_squat",
+    "name": "Barbell Back Squat",
+    "name_es": "Sentadilla trasera con barra",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "squat",
+    "load_input_mode": "total",
+    "default_rest_seconds": 180,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 1.25,
+    "instructions": [
+      "Coloca la barra sobre la parte alta de la espalda dentro de un rack, pies al ancho de los hombros y puntas ligeramente hacia afuera.",
+      "Inhala profundo, afirma el abdomen y desciende de forma controlada (~2–3 s) flexionando cadera y rodillas manteniendo la espalda neutra.",
+      "Alcanza una profundidad cómoda (muslos paralelos al suelo o algo más) con las rodillas alineadas sobre los pies.",
+      "Empuja el suelo con todo el pie exhalando al superar el punto más exigente hasta extender por completo caderas y rodillas."
+    ],
+    "common_mistakes": [
+      "Dejar que las rodillas colapsen hacia adentro al subir → empújalas suavemente siguiendo la línea de los dedos del pie.",
+      "Redondear la espalda baja en el fondo → detén la profundidad antes de perder la neutralidad lumbar."
+    ],
+    "images": ["barbell_back_squat/0.webp", "barbell_back_squat/1.webp"],
+    "muscles": [
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "adductors", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "lower back", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "hamstrings", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "goblet_squat",
+    "name": "Dumbbell Goblet Squat",
+    "name_es": "Sentadilla copa con mancuerna (Goblet)",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "squat",
+    "load_input_mode": "total",
+    "default_rest_seconds": 120,
+    "default_weight_increment_kg": 2.0,
+    "fatigue_multiplier": 1.0,
+    "instructions": [
+      "Sostén una mancuerna en vertical pegada al pecho con ambas manos, codos hacia abajo y pies algo más anchos que las caderas.",
+      "Inhala, afirma el abdomen y desciende de manera controlada (~2–3 s) llevando la cadera entre las piernas con el torso erguido.",
+      "Empuja el suelo con toda la planta del pie exhalando al subir hasta extender caderas y rodillas."
+    ],
+    "common_mistakes": [
+      "Alejar la mancuerna del pecho fatigando los brazos → mantenla pegada al esternón durante toda la serie.",
+      "Despegar los talones del suelo al bajar → ajusta el ancho de pies o trabaja hasta tu rango cómodo."
+    ],
+    "images": ["goblet_squat/0.webp", "goblet_squat/1.webp"],
+    "muscles": [
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "adductors", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "abdominals", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "leg_press",
+    "name": "Inclined Leg Press",
+    "name_es": "Prensa de piernas inclinada",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "machine",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "squat",
+    "load_input_mode": "total",
+    "default_rest_seconds": 150,
+    "default_weight_increment_kg": 5.0,
+    "fatigue_multiplier": 1.15,
+    "instructions": [
+      "Siéntate con espalda y glúteos firmes contra el respaldo, coloca los pies al ancho de hombros en la plataforma y retira los seguros.",
+      "Inhala y baja el carro de forma controlada (~2–3 s) flexionando las rodillas sin despegar la zona lumbar del asiento.",
+      "Empuja la plataforma exhalando hasta casi extender las piernas, evitando bloquear por completo las rodillas."
+    ],
+    "common_mistakes": [
+      "Despegar los glúteos y redondear la zona lumbar al bajar → limita la flexión hasta donde tu cadera permanezca apoyada.",
+      "Bloquear con fuerza las rodillas arriba → mantén una microflexión controlada al finalizar cada empuje."
+    ],
+    "images": ["leg_press/0.webp", "leg_press/1.webp"],
+    "muscles": [
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "adductors", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "hamstrings", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "bulgarian_split_squat",
+    "name": "Bulgarian Split Squat",
+    "name_es": "Sentadilla búlgara con mancuernas",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "squat",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 120,
+    "default_weight_increment_kg": 2.0,
+    "fatigue_multiplier": 1.25,
+    "instructions": [
+      "Colócate de espaldas a un banco, apoya el empeine trasero sobre él y adelanta el pie delantero a una distancia cómoda.",
+      "Sostén las mancuernas a los lados con el torso ligeramente inclinado hacia adelante y el abdomen firme.",
+      "Inhala y desciende de forma controlada (~2–3 s) flexionando la rodilla delantera hasta lograr un rango cómodo y profundo.",
+      "Empuja el suelo con toda la planta del pie delantero exhalando al subir, manteniendo la rodilla alineada con el pie."
+    ],
+    "common_mistakes": [
+      "Colapsar la rodilla delantera hacia adentro → empújala suavemente alineada con la punta del pie.",
+      "Apoyar demasiado peso en la pierna trasera → úsala solo para equilibrio; la fuerza nace de la pierna delantera."
+    ],
+    "images": ["bulgarian_split_squat/0.webp", "bulgarian_split_squat/1.webp"],
+    "muscles": [
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "adductors", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "abductors", "role": "secondary", "activation_factor": 0.25 },
+      { "muscle_id": "hamstrings", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "walking_lunges",
+    "name": "Dumbbell Walking Lunges",
+    "name_es": "Zancadas caminando con mancuernas",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "squat",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 120,
+    "default_weight_increment_kg": 2.0,
+    "fatigue_multiplier": 1.15,
+    "instructions": [
+      "De pie sosteniendo las mancuernas a los lados, da un paso largo al frente manteniendo las caderas alineadas.",
+      "Inhala y desciende verticalmente (~2 s) flexionando ambas rodillas hasta ~90° sin golpear la rodilla trasera contra el suelo.",
+      "Empuja con el pie delantero exhalando para avanzar al siguiente paso con control y estabilidad."
+    ],
+    "common_mistakes": [
+      "Colocar ambos pies en una sola línea estrecha → sepáralos al ancho de caderas para mejorar el equilibrio.",
+      "Golpear bruscamente la rodilla trasera en el suelo → frena el descenso justo antes de tocar."
+    ],
+    "images": ["walking_lunges/0.webp", "walking_lunges/1.webp"],
+    "muscles": [
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "hamstrings", "role": "secondary", "activation_factor": 0.25 },
+      { "muscle_id": "abductors", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "leg_extension",
+    "name": "Leg Extension Machine",
+    "name_es": "Extensión de cuádriceps en máquina",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "isolation_lower",
+    "load_input_mode": "total",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.85,
+    "instructions": [
+      "Ajusta el respaldo para alinear el eje de la máquina con tu rodilla y coloca el rodillo justo sobre los empeines.",
+      "Sujeta los agarres laterales, exhala y extiende las rodillas de manera fluida hasta lograr extensión completa.",
+      "Desciende el peso de forma controlada (~2–3 s) manteniendo los glúteos apoyados en el asiento."
+    ],
+    "common_mistakes": [
+      "Impulsarse con las placas desde abajo → realiza una subida limpia sin patear bruscamente.",
+      "Rodillo mal posicionado sobre los dedos o la tibia → ajústalo justo encima del tobillo."
+    ],
+    "images": ["leg_extension/0.webp", "leg_extension/1.webp"],
+    "muscles": [
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 }
+    ]
+  },
+  {
+    "id": "barbell_deadlift",
+    "name": "Conventional Barbell Deadlift",
+    "name_es": "Peso muerto convencional con barra",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "hinge",
+    "load_input_mode": "total",
+    "default_rest_seconds": 180,
+    "default_weight_increment_kg": 5.0,
+    "fatigue_multiplier": 1.3,
+    "instructions": [
+      "Párate con los pies al ancho de caderas y la barra sobre la mitad del pie; sujétala por fuera de las piernas con espalda neutra.",
+      "Inhala, activa abdomen y dorsales tensando la barra antes de despegarla, y empuja el suelo con las piernas.",
+      "Sube la barra pegada al cuerpo hasta extender caderas y rodillas al unísono sin hiperextender la zona lumbar.",
+      "Desciende llevando primero la cadera atrás de forma controlada (~2 s) hasta apoyar la barra en el suelo."
+    ],
+    "common_mistakes": [
+      "Redondear la espalda al despegar la barra → tensa dorsales y abdomen antes de iniciar el tirón.",
+      "Hiperextender la espalda atrás al bloquear arriba → termina erguido apretando glúteos y abdomen."
+    ],
+    "images": ["barbell_deadlift/0.webp", "barbell_deadlift/1.webp"],
+    "muscles": [
+      { "muscle_id": "glutes", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "hamstrings", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "quadriceps", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "lower back", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "traps", "role": "secondary", "activation_factor": 0.25 },
+      { "muscle_id": "forearms", "role": "secondary", "activation_factor": 0.25 },
+      { "muscle_id": "lats", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "romanian_deadlift",
+    "name": "Barbell Romanian Deadlift",
+    "name_es": "Peso muerto rumano con barra",
+    "force": "pull",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "hinge",
+    "load_input_mode": "total",
+    "default_rest_seconds": 150,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 1.25,
+    "instructions": [
+      "De pie sosteniendo la barra al frente con rodillas semiflexionadas y fijas, retrae suavemente las escápulas.",
+      "Inhala y desliza la barra pegada a los muslos llevando la cadera hacia atrás en un descenso controlado (~2–3 s).",
+      "Detente cuando sientas máximo estiramiento en isquiotibiales sin redondear la espalda (generalmente bajo las rodillas).",
+      "Empuja la cadera hacia adelante contrayendo glúteos e isquios, exhalando al recuperar la vertical."
+    ],
+    "common_mistakes": [
+      "Flexionar demasiado las rodillas convirtiéndolo en sentadilla → mantén la flexión de rodillas mínima y fija.",
+      "Alejar la barra de las piernas → mantenla rozando muslos y tibias para cuidar la zona lumbar."
+    ],
+    "images": ["romanian_deadlift/0.webp", "romanian_deadlift/1.webp"],
+    "muscles": [
+      { "muscle_id": "hamstrings", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "lower back", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "forearms", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "barbell_hip_thrust",
+    "name": "Barbell Hip Thrust",
+    "name_es": "Empuje de cadera con barra (Hip thrust)",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "hinge",
+    "load_input_mode": "total",
+    "default_rest_seconds": 120,
+    "default_weight_increment_kg": 5.0,
+    "fatigue_multiplier": 1.15,
+    "instructions": [
+      "Apoya la parte baja de los omóplatos sobre un banco estable, coloca la barra acolchada sobre la pelvis y pies al ancho de caderas.",
+      "Exhala y eleva la cadera empujando con los talones hasta alinear torso y muslos con las espinillas verticales y el mentón recogido.",
+      "Aprieta los glúteos arriba un instante y desciende la cadera de forma controlada (~2–3 s) sin perder tensión."
+    ],
+    "common_mistakes": [
+      "Hiperextender la zona lumbar en la parte alta → mantén las costillas abajo y la mirada hacia adelante.",
+      "Colocar los pies demasiado cerca o lejos → ajústalos para que la tibia quede vertical arriba."
+    ],
+    "images": ["barbell_hip_thrust/0.webp", "barbell_hip_thrust/1.webp"],
+    "muscles": [
+      { "muscle_id": "glutes", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "hamstrings", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "quadriceps", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "lying_leg_curl",
+    "name": "Lying Leg Curl Machine",
+    "name_es": "Curl femoral tumbado en máquina",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "isolation_lower",
+    "load_input_mode": "total",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.85,
+    "instructions": [
+      "Acuéstate boca abajo alineando las rodillas con el eje de giro de la máquina y el rodillo sobre la parte baja de los gemelos.",
+      "Sujeta los agarres, mantén la cadera pegada al banco y exhala flexionando las rodillas hacia los glúteos.",
+      "Baja de forma controlada (~2–3 s) hasta extender casi por completo las piernas sin golpear las placas."
+    ],
+    "common_mistakes": [
+      "Levantar la cadera del banco al flexionar → contrae glúteos y abdomen contra la colchoneta.",
+      "Soltar el peso rápido al bajar → controla la fase excéntrica en todo el recorrido."
+    ],
+    "images": ["lying_leg_curl/0.webp", "lying_leg_curl/1.webp"],
+    "muscles": [
+      { "muscle_id": "hamstrings", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "calves", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "seated_leg_curl",
+    "name": "Seated Leg Curl Machine",
+    "name_es": "Curl femoral sentado en máquina",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "isolation_lower",
+    "load_input_mode": "total",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.9,
+    "instructions": [
+      "Ajusta el respaldo, el eje de la rodilla y el cojín superior sobre los muslos para quedar sujeto con piernas extendidas.",
+      "Exhala y flexiona las rodillas llevando el rodillo inferior hacia abajo y atrás con recorrido amplio.",
+      "Regresa de manera controlada (~2–3 s) aprovechando el estiramiento completo en la posición sentada."
+    ],
+    "common_mistakes": [
+      "Dejar el cojín superior flojo permitiendo que suban los muslos → ajústalo firme sobre las piernas.",
+      "Acortar el retorno sin estirar la pierna → sube hasta casi extender la rodilla."
+    ],
+    "images": ["seated_leg_curl/0.webp", "seated_leg_curl/1.webp"],
+    "muscles": [
+      { "muscle_id": "hamstrings", "role": "primary", "activation_factor": 1.0 }
+    ]
+  },
+  {
+    "id": "back_extension",
+    "name": "45-Degree Back Extension",
+    "name_es": "Extensión lumbar en banco a 45°",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "hinge",
+    "load_input_mode": "total",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.95,
+    "instructions": [
+      "Ajusta el cojín justo por debajo de la línea de la cadera para permitir la bisagra libre y cruza los brazos sobre el pecho.",
+      "Inhala y desciende el torso con la espalda neutra de forma controlada (~2–3 s) flexionando desde la cadera.",
+      "Exhala al subir contrayendo glúteos e isquios hasta alinear el tronco con las piernas sin arquear en exceso atrás."
+    ],
+    "common_mistakes": [
+      "Hiperextender la columna al final de la subida → detente al quedar en línea recta con las piernas.",
+      "Cojín demasiado alto sobre el abdomen → bájalo debajo de la cadera para permitir la bisagra limpia."
+    ],
+    "images": ["back_extension/0.webp", "back_extension/1.webp"],
+    "muscles": [
+      { "muscle_id": "lower back", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "hamstrings", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "glute_bridge",
+    "name": "Floor Glute Bridge",
+    "name_es": "Puente de glúteos en suelo",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "hinge",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.85,
+    "instructions": [
+      "Acuéstate boca arriba con las rodillas flexionadas, pies apoyados al ancho de caderas y brazos a los lados.",
+      "Exhala y eleva la pelvis empujando desde los talones hasta formar una línea recta entre rodillas, cadera y hombros.",
+      "Aprieta los glúteos arriba un segundo y baja de manera controlada (~2 s) hasta rozar el suelo."
+    ],
+    "common_mistakes": [
+      "Empujar con las puntas de los pies activando en exceso el cuádriceps → apoya firme toda la planta y talón.",
+      "Arquear la espalda baja arriba → mantén el abdomen activo y las costillas alineadas."
+    ],
+    "images": ["glute_bridge/0.webp", "glute_bridge/1.webp"],
+    "muscles": [
+      { "muscle_id": "glutes", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "hamstrings", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "abdominals", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "hip_adduction_machine",
+    "name": "Hip Adduction Machine",
+    "name_es": "Aductores de cadera en máquina",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "isolation_lower",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.8,
+    "instructions": [
+      "Siéntate con la espalda apoyada, ajusta la apertura inicial a un rango cómodo y coloca la cara interna de las piernas en los cojines.",
+      "Exhala y junta las piernas de forma fluida hasta acercar ambos cojines.",
+      "Abre de forma controlada (~2–3 s) resistiendo la carga sin dejar que las placas choquen."
+    ],
+    "common_mistakes": [
+      "Forzar una apertura inicial excesiva → empieza en un rango cómodo y progresivo.",
+      "Usar impulsos rápidos al juntar → mantén una velocidad uniforme y controlada."
+    ],
+    "images": ["hip_adduction_machine/0.webp", "hip_adduction_machine/1.webp"],
+    "muscles": [
+      { "muscle_id": "adductors", "role": "primary", "activation_factor": 1.0 }
+    ]
+  },
+  {
+    "id": "hip_abduction_machine",
+    "name": "Hip Abduction Machine",
+    "name_es": "Abductores de cadera en máquina",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "isolation_lower",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.8,
+    "instructions": [
+      "Siéntate con el torso erguido y apoyado, y coloca la cara externa de rodillas y muslos contra las almohadillas.",
+      "Exhala y abre ambas piernas hacia afuera con control hasta alcanzar tu rango cómodo máximo.",
+      "Regresa lentamente (~2–3 s) manteniendo la tensión sin golpear las placas."
+    ],
+    "common_mistakes": [
+      "Rebotar al final de la apertura → haz una pausa breve afuera antes de cerrar.",
+      "Despegar los glúteos del asiento → mantén la pelvis estable contra el respaldo."
+    ],
+    "images": ["hip_abduction_machine/0.webp", "hip_abduction_machine/1.webp"],
+    "muscles": [
+      { "muscle_id": "abductors", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "standing_calf_raise",
+    "name": "Standing Machine Calf Raise",
+    "name_es": "Elevación de talones de pie en máquina",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "isolation_lower",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.85,
+    "instructions": [
+      "Coloca los hombros bajo los soportes, apoya el metatarso (bola del pie) sobre el escalón con rodillas extendidas y abdomen firme.",
+      "Desciende los talones de forma controlada (~2–3 s) hasta sentir un estiramiento completo en los gemelos.",
+      "Exhala y elévate sobre las puntas de los pies lo más alto posible haciendo una breve pausa arriba."
+    ],
+    "common_mistakes": [
+      "Rebotar en la parte baja usando el tendón → pausa 1 s abajo antes de subir.",
+      "Doblar las rodillas para ayudar → mantén las piernas extendidas de forma estable."
+    ],
+    "images": ["standing_calf_raise/0.webp", "standing_calf_raise/1.webp"],
+    "muscles": [
+      { "muscle_id": "calves", "role": "primary", "activation_factor": 1.0 }
+    ]
+  },
+  {
+    "id": "seated_calf_raise",
+    "name": "Seated Calf Raise Machine",
+    "name_es": "Elevación de talones sentado en máquina",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "isolation_lower",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.8,
+    "instructions": [
+      "Siéntate con el metatarso sobre la plataforma, ajusta el soporte sobre los muslos justo por encima de las rodillas y libera el seguro.",
+      "Baja los talones lentamente (~2–3 s) buscando un rango completo de estiramiento.",
+      "Exhala al elevar los talones al máximo, sostén brevemente arriba y repite sin rebotes."
+    ],
+    "common_mistakes": [
+      "Acortar el recorrido haciendo rebotes rápidos → usa todo el rango de tobillo con pausa abajo.",
+      "Apoyar el soporte muy atrás sobre el muslo → ubícalo cerca de la rodilla para mejor palanca."
+    ],
+    "images": ["seated_calf_raise/0.webp", "seated_calf_raise/1.webp"],
+    "muscles": [
+      { "muscle_id": "calves", "role": "primary", "activation_factor": 1.0 }
+    ]
+  },
+  {
+    "id": "single_leg_calf_raise",
+    "name": "Single-Leg Bodyweight Calf Raise",
+    "name_es": "Elevación de talón unilateral con peso corporal",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "isolation_lower",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 1.25,
+    "fatigue_multiplier": 0.8,
+    "instructions": [
+      "Apoya el metatarso de un pie en el borde de un escalón, sujeta un soporte ligero para equilibrio y deja el otro pie suspendido.",
+      "Baja el talón de forma controlada (~2–3 s) hasta un estiramiento completo con la rodilla extendida.",
+      "Exhala y sube al máximo sobre la punta del pie, mantén un instante arriba y repite."
+    ],
+    "common_mistakes": [
+      "Impulsarse con el brazo del soporte → úsalo solo para mantener el equilibrio.",
+      "Rebotar sin controlar la bajada → realiza una breve pausa abajo en cada repetición."
+    ],
+    "images": ["single_leg_calf_raise/0.webp", "single_leg_calf_raise/1.webp"],
+    "muscles": [
+      { "muscle_id": "calves", "role": "primary", "activation_factor": 1.0 }
+    ]
+  }
+]

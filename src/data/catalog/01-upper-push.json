@@ -1,0 +1,374 @@
+[
+  {
+    "id": "barbell_bench_press",
+    "name": "Barbell Bench Press",
+    "name_es": "Press de banca plano con barra",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "push_horizontal",
+    "load_input_mode": "total",
+    "default_rest_seconds": 150,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 1.0,
+    "instructions": [
+      "Acuéstate en el banco plano con los ojos bajo la barra, pies firmes en el suelo y escápulas retraídas.",
+      "Sujeta la barra con un agarre algo más ancho que los hombros y llévala sobre el pecho con los codos extendidos.",
+      "Inhala, estabiliza el abdomen y baja la barra de forma controlada (~2–3 s) hasta rozar la zona media del pecho.",
+      "Empuja la barra hacia arriba con firmeza exhalando al superar el punto de mayor esfuerzo, sin despegar los glúteos."
+    ],
+    "common_mistakes": [
+      "Abrir los codos a 90° respecto al torso → mantenlos en un ángulo cómodo de ~45–60° para proteger el hombro.",
+      "Rebotar la barra contra el pecho → controla el descenso y realiza un toque limpio antes de subir."
+    ],
+    "images": ["barbell_bench_press/0.webp", "barbell_bench_press/1.webp"],
+    "muscles": [
+      { "muscle_id": "chest", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "triceps", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "shoulders", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "incline_dumbbell_press",
+    "name": "Incline Dumbbell Press",
+    "name_es": "Press inclinado con mancuernas",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "push_horizontal",
+    "load_input_mode": "per_dumbbell",
+    "default_rest_seconds": 120,
+    "default_weight_increment_kg": 2.0,
+    "fatigue_multiplier": 1.0,
+    "instructions": [
+      "Ajusta el banco a una inclinación de 30–45°, apoya espalda y pies firmes y eleva las mancuernas sobre los hombros.",
+      "Inhala, estabiliza el tronco y desciende las mancuernas de manera controlada (~2–3 s) con los codos ligeramente hacia adelante.",
+      "Llega a un rango completo y cómodo junto a la parte alta del pecho sin forzar el hombro.",
+      "Empuja hacia arriba siguiendo un arco suave hasta extender los brazos sin chocar las mancuernas, exhalando al subir."
+    ],
+    "common_mistakes": [
+      "Inclinar demasiado el banco (>60°) → traslada el trabajo excesivo al deltoides anterior; mantén 30–45°.",
+      "Despegar la zona lumbar del respaldo → contrae el abdomen y apoya los pies con firmeza."
+    ],
+    "images": ["incline_dumbbell_press/0.webp", "incline_dumbbell_press/1.webp"],
+    "muscles": [
+      { "muscle_id": "chest", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "shoulders", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "triceps", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "machine_chest_press",
+    "name": "Machine Chest Press",
+    "name_es": "Press de pecho en máquina",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "machine",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "push_horizontal",
+    "load_input_mode": "total",
+    "default_rest_seconds": 120,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.9,
+    "instructions": [
+      "Regula la altura del asiento para que las empuñaduras queden alineadas con la zona media del pecho y apoya bien la espalda.",
+      "Sujeta los agarres con muñecas neutras, inhala y empuja hacia adelante de forma firme sin bloquear bruscamente los codos.",
+      "Regresa de manera controlada (~2–3 s) manteniendo los hombros atrás y sin dejar que las placas golpeen entre repeticiones."
+    ],
+    "common_mistakes": [
+      "Adelantar los hombros al final del empuje → mantén las escápulas apoyadas contra el respaldo.",
+      "Asiento demasiado alto o bajo → ajusta la altura antes de iniciar para alinear los agarres con el pecho."
+    ],
+    "images": ["machine_chest_press/0.webp", "machine_chest_press/1.webp"],
+    "muscles": [
+      { "muscle_id": "chest", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "triceps", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "shoulders", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "dumbbell_fly",
+    "name": "Flat Dumbbell Fly",
+    "name_es": "Aperturas planas con mancuernas",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "isolation_upper",
+    "load_input_mode": "per_dumbbell",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 1.0,
+    "fatigue_multiplier": 0.9,
+    "instructions": [
+      "Acuéstate en el banco plano sosteniendo las mancuernas sobre el pecho con las palmas enfrentadas y una ligera flexión fija en los codos.",
+      "Inhala y abre los brazos en un arco amplio y controlado (~2–3 s) hasta sentir un estiramiento cómodo en el pectoral.",
+      "Cierra los brazos exhalando y manteniendo el mismo ángulo de codos hasta volver sobre la línea del pecho."
+    ],
+    "common_mistakes": [
+      "Bajar más allá de la comodidad del hombro → detén el descenso a la altura del torso o ligeramente por debajo.",
+      "Convertir el movimiento en un press flexionando demasiado los codos → mantén el codo semiflexionado y estable."
+    ],
+    "images": ["dumbbell_fly/0.webp", "dumbbell_fly/1.webp"],
+    "muscles": [
+      { "muscle_id": "chest", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "shoulders", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "cable_crossover",
+    "name": "High Cable Crossover",
+    "name_es": "Cruces en polea alta",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "isolation_upper",
+    "load_input_mode": "total",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.85,
+    "instructions": [
+      "Coloca ambas poleas por encima de la altura de los hombros, toma un agarre en cada mano y da un paso al frente para estabilizarte.",
+      "Inclina ligeramente el torso con el abdomen firme y mantén una semiflexión constante en los codos.",
+      "Exhala al juntar las manos al frente a la altura del pecho bajo y regresa de forma controlada (~2–3 s) hasta abrir el pecho."
+    ],
+    "common_mistakes": [
+      "Balancear el torso hacia adelante para mover más peso → fija la postura con un pie adelantado y controla la carga.",
+      "Encoger los hombros hacia las orejas → mantén los hombros bajos y alejados del cuello."
+    ],
+    "images": ["cable_crossover/0.webp", "cable_crossover/1.webp"],
+    "muscles": [
+      { "muscle_id": "chest", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "shoulders", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "push_up",
+    "name": "Push-Up",
+    "name_es": "Flexiones de brazos",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "push_horizontal",
+    "load_input_mode": "total",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.9,
+    "instructions": [
+      "Apoya las manos algo más anchas que los hombros y extiende las piernas formando una línea recta de cabeza a talones.",
+      "Inhala y desciende el cuerpo en bloque (~2–3 s) con los codos a ~45° del torso hasta acercar el pecho al suelo.",
+      "Empuja el suelo con firmeza exhalando al subir hasta extender los brazos sin perder la alineación de la cadera."
+    ],
+    "common_mistakes": [
+      "Dejar caer la cadera o arquear la zona lumbar → contrae abdomen y glúteos durante toda la serie.",
+      "Hacer recorridos incompletos sin bajar el pecho → controla el descenso hasta quedar cerca del suelo."
+    ],
+    "images": ["push_up/0.webp", "push_up/1.webp"],
+    "muscles": [
+      { "muscle_id": "chest", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "triceps", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "shoulders", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "abdominals", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "barbell_overhead_press",
+    "name": "Standing Barbell Overhead Press",
+    "name_es": "Press militar de pie con barra",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "push_vertical",
+    "load_input_mode": "total",
+    "default_rest_seconds": 150,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 1.15,
+    "instructions": [
+      "Sujeta la barra apoyada frente a los hombros con un agarre al ancho de los mismos, pies al ancho de caderas y glúteos firmes.",
+      "Inhala, estabiliza el abdomen y empuja la barra verticalmente pasando cerca del rostro hasta extender los brazos sobre la cabeza.",
+      "Desciende la barra de forma controlada (~2–3 s) por la misma trayectoria vertical hasta la posición inicial, exhalando al completar el esfuerzo."
+    ],
+    "common_mistakes": [
+      "Hiperextender la zona lumbar al empujar → aprieta glúteos y abdomen para mantener las costillas abajo.",
+      "Empujar la barra hacia adelante en lugar de en línea vertical → mete ligeramente el mentón al pasar la barra y alinéala sobre los hombros."
+    ],
+    "images": ["barbell_overhead_press/0.webp", "barbell_overhead_press/1.webp"],
+    "muscles": [
+      { "muscle_id": "shoulders", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "triceps", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "traps", "role": "secondary", "activation_factor": 0.25 },
+      { "muscle_id": "abdominals", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "seated_dumbbell_shoulder_press",
+    "name": "Seated Dumbbell Shoulder Press",
+    "name_es": "Press de hombros sentado con mancuernas",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "push_vertical",
+    "load_input_mode": "per_dumbbell",
+    "default_rest_seconds": 120,
+    "default_weight_increment_kg": 2.0,
+    "fatigue_multiplier": 1.0,
+    "instructions": [
+      "Siéntate en un banco con respaldo casi vertical (80–85°), pies apoyados y mancuernas a la altura de los hombros.",
+      "Inhala, mantén los codos ligeramente adelantados respecto al plano del torso y empuja hacia arriba hasta casi extender los brazos.",
+      "Exhala en la parte alta y desciende de forma controlada (~2–3 s) hasta la altura de las orejas u hombros."
+    ],
+    "common_mistakes": [
+      "Abrir los codos completamente hacia los lados → adelántalos ligeramente (~30°) para un movimiento más natural.",
+      "Despegar la espalda baja del respaldo → regula el peso y activa el abdomen contra el banco."
+    ],
+    "images": ["seated_dumbbell_shoulder_press/0.webp", "seated_dumbbell_shoulder_press/1.webp"],
+    "muscles": [
+      { "muscle_id": "shoulders", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "triceps", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "traps", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "dumbbell_lateral_raise",
+    "name": "Dumbbell Lateral Raise",
+    "name_es": "Elevaciones laterales con mancuernas",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "isolation_upper",
+    "load_input_mode": "per_dumbbell",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 1.0,
+    "fatigue_multiplier": 0.85,
+    "instructions": [
+      "De pie con el torso erguido o ligeramente inclinado, sostén las mancuernas a los lados con codos semiflexionados.",
+      "Exhala mientras elevas los brazos lateralmente en el plano escapular (ligeramente hacia adelante) hasta la altura de los hombros.",
+      "Desciende de forma lenta y controlada (~2–3 s) evitando que las mancuernas caigan por gravedad."
+    ],
+    "common_mistakes": [
+      "Balancear el torso para impulsar cargas altas → reduce el peso y realiza una subida limpia.",
+      "Encoger el trapecio elevando los hombros → piensa en alejar las manos hacia los lados, no hacia arriba."
+    ],
+    "images": ["dumbbell_lateral_raise/0.webp", "dumbbell_lateral_raise/1.webp"],
+    "muscles": [
+      { "muscle_id": "shoulders", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "traps", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "cable_lateral_raise",
+    "name": "Low Cable Lateral Raise",
+    "name_es": "Elevación lateral en polea baja",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "isolation_upper",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 1.25,
+    "fatigue_multiplier": 0.8,
+    "instructions": [
+      "Colócate de lado junto a una polea baja, sujeta el estribo con la mano más alejada y estabiliza el cuerpo con la otra mano.",
+      "Con el codo semiflexionado, exhala y eleva el brazo hacia el lateral hasta alinear la mano con el hombro.",
+      "Regresa de forma controlada (~2–3 s) manteniendo tensión constante en la polea antes de iniciar la siguiente repetición."
+    ],
+    "common_mistakes": [
+      "Inclinar el torso en exceso hacia el lado contrario → mantén la columna neutra y fija.",
+      "Girar el hombro o doblar la muñeca → conserva el antebrazo y la muñeca alineados durante todo el recorrido."
+    ],
+    "images": ["cable_lateral_raise/0.webp", "cable_lateral_raise/1.webp"],
+    "muscles": [
+      { "muscle_id": "shoulders", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "traps", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "face_pull",
+    "name": "Cable Face Pull",
+    "name_es": "Tirón a la cara en polea (Face pull)",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "cable",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "pull_horizontal",
+    "load_input_mode": "total",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.85,
+    "instructions": [
+      "Ajusta la polea a la altura del rostro con cuerda, sujétala con agarre neutro y da unos pasos atrás para tensar el cable.",
+      "Exhala y tira de la cuerda hacia la frente separando las manos y rotando externamente los hombros con codos altos.",
+      "Haz una breve pausa en contracción y regresa de forma controlada (~2–3 s) extendiendo los brazos."
+    ],
+    "common_mistakes": [
+      "Dejar que el cuerpo se incline hacia atrás por exceso de peso → usa una carga moderada y mantén postura estable.",
+      "Bajar los codos convirtiéndolo en un remo → mantén los codos elevados cerca de la línea de los hombros."
+    ],
+    "images": ["face_pull/0.webp", "face_pull/1.webp"],
+    "muscles": [
+      { "muscle_id": "shoulders", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "middle back", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "traps", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "reverse_pec_deck",
+    "name": "Reverse Pec Deck Fly",
+    "name_es": "Pájaros en máquina (Reverse pec deck)",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "category": "strength",
+    "tracking_type": "weight_reps",
+    "movement_pattern": "isolation_upper",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 2.5,
+    "fatigue_multiplier": 0.8,
+    "instructions": [
+      "Siéntate mirando hacia la máquina con el pecho apoyado en el cojín y ajusta el asiento para alinear brazos y hombros.",
+      "Sujeta los agarres con codos semiflexionados y exhala abriendo los brazos hacia atrás en un arco amplio y controlado.",
+      "Retorna lentamente (~2–3 s) sin dejar que los hombros se encorven ni que las placas golpeen."
+    ],
+    "common_mistakes": [
+      "Juntar demasiado las escápulas con impulso del tronco → mantén el pecho pegado al apoyo y aísla el deltoides posterior.",
+      "Flexionar y extender los codos durante la repetición → conserva los brazos casi extendidos de forma fija."
+    ],
+    "images": ["reverse_pec_deck/0.webp", "reverse_pec_deck/1.webp"],
+    "muscles": [
+      { "muscle_id": "shoulders", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "middle back", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "traps", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  }
+]

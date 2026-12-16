@@ -1,0 +1,312 @@
+export const BACKUP_SCHEMA_VERSION = 1;
+export const BACKUP_APP_VERSION = '1.0.0';
+
+export interface BackupUserSettingsRow {
+  id: number;
+  weight_unit: string;
+  language?: string;
+  default_rest_seconds: number;
+  recovery_factor: number;
+  current_bodyweight_kg: number | null;
+  body_map_gender: string;
+  available_equipment: string;
+  rest_sound_enabled: number;
+  rest_vibration_enabled: number;
+}
+
+export interface BackupCustomExerciseRow {
+  id: string;
+  name: string;
+  name_es: string;
+  force: string | null;
+  level: string;
+  mechanic: string | null;
+  equipment: string | null;
+  category: string;
+  tracking_type: string;
+  movement_pattern: string;
+  load_input_mode: string;
+  instructions: string;
+  common_mistakes: string;
+  images: string;
+  default_rest_seconds: number;
+  default_weight_increment_kg: number;
+  fatigue_multiplier: number;
+  is_archived: number;
+}
+
+export interface BackupCustomExerciseMuscleRow {
+  exercise_id: string;
+  muscle_id: string;
+  role: string;
+  activation_factor: number;
+}
+
+export interface BackupRoutineRow {
+  id: string;
+  name: string;
+  description: string | null;
+  estimated_minutes: number;
+  scheduled_days: string;
+  sort_order: number;
+  created_at: number;
+  updated_at: number;
+}
+
+export interface BackupRoutineExerciseRow {
+  id: string;
+  routine_id: string;
+  exercise_id: string;
+  sort_order: number;
+  superset_group: string | null;
+  target_sets: number;
+  target_reps_min: number;
+  target_reps_max: number;
+  rest_seconds: number;
+  progression_rule: string;
+  weight_increment_kg: number;
+  notes: string | null;
+}
+
+export interface BackupWorkoutSessionRow {
+  id: string;
+  routine_id: string | null;
+  name: string;
+  started_at: number;
+  finished_at: number | null;
+  energy_level: number | null;
+  available_minutes: number | null;
+  bodyweight_kg: number | null;
+  notes: string | null;
+}
+
+export interface BackupWorkoutExerciseRow {
+  id: string;
+  session_id: string;
+  exercise_id: string;
+  substituted_from_id: string | null;
+  sort_order: number;
+  superset_group: string | null;
+  notes: string | null;
+}
+
+export interface BackupWorkoutSetRow {
+  id: string;
+  workout_exercise_id: string;
+  exercise_id: string;
+  set_number: number;
+  set_type: string;
+  weight_kg: number | null;
+  reps: number | null;
+  rir: number | null;
+  duration_seconds: number | null;
+  is_completed: number;
+  completed_at: number | null;
+}
+
+export interface BackupData {
+  user_settings: BackupUserSettingsRow[];
+  custom_exercises: BackupCustomExerciseRow[];
+  custom_exercise_muscles: BackupCustomExerciseMuscleRow[];
+  routines: BackupRoutineRow[];
+  routine_exercises: BackupRoutineExerciseRow[];
+  workout_sessions: BackupWorkoutSessionRow[];
+  workout_exercises: BackupWorkoutExerciseRow[];
+  workout_sets: BackupWorkoutSetRow[];
+}
+
+export interface BackupPayload {
+  schema_version: number;
+  exported_at: string;
+  app_version: string;
+  data: BackupData;
+}
+
+export interface BackupSummary {
+  exportedAt: string;
+  routinesCount: number;
+  sessionsCount: number;
+  setsCount: number;
+  customExercisesCount: number;
+}
+
+export type BackupValidationResult =
+  | { ok: true; payload: BackupPayload; summary: BackupSummary }
+  | { ok: false; error: string };
+
+const REQUIRED_ARRAYS: (keyof BackupData)[] = [
+  'user_settings',
+  'custom_exercises',
+  'custom_exercise_muscles',
+  'routines',
+  'routine_exercises',
+  'workout_sessions',
+  'workout_exercises',
+  'workout_sets',
+];
+
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+/**
+ * Serializa el estado local del usuario en un respaldo JSON versionado.
+ */
+export function serializeBackup(data: BackupData, now = new Date()): string {
+  const payload: BackupPayload = {
+    schema_version: BACKUP_SCHEMA_VERSION,
+    exported_at: now.toISOString(),
+    app_version: BACKUP_APP_VERSION,
+    data,
+  };
+  return JSON.stringify(payload, null, 2);
+}
+
+/**
+ * Parsea y valida un respaldo JSON verificando schema_version, estructura e integridad referencial.
+ */
+export function parseAndValidateBackup(rawJson: string): BackupValidationResult {
+  const trimmed = rawJson.trim();
+  if (!trimmed) {
+    return { ok: false, error: 'El respaldo JSON está vacío.' };
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(trimmed);
+  } catch {
+    return { ok: false, error: 'El texto no tiene un formato JSON válido.' };
+  }
+
+  if (!isRecord(parsed)) {
+    return { ok: false, error: 'La raíz del respaldo debe ser un objeto JSON.' };
+  }
+
+  if (parsed.schema_version !== BACKUP_SCHEMA_VERSION) {
+    return {
+      ok: false,
+      error: `Versión de esquema no soportada (${String(parsed.schema_version)}). Se esperaba v${BACKUP_SCHEMA_VERSION}.`,
+    };
+  }
+
+  if (!isRecord(parsed.data)) {
+    return { ok: false, error: 'Falta el bloque "data" en el respaldo.' };
+  }
+
+  for (const key of REQUIRED_ARRAYS) {
+    if (!Array.isArray(parsed.data[key])) {
+      return {
+        ok: false,
+        error: `Falta o es inválido el arreglo obligatorio "data.${key}".`,
+      };
+    }
+  }
+
+  const data = parsed.data as unknown as BackupData;
+
+  const customExIds = new Set<string>();
+  for (const ex of data.custom_exercises) {
+    if (!isRecord(ex) || typeof ex.id !== 'string' || !ex.id || typeof ex.name_es !== 'string') {
+      return { ok: false, error: 'Registro inválido en "custom_exercises".' };
+    }
+    customExIds.add(ex.id);
+  }
+
+  for (const em of data.custom_exercise_muscles) {
+    if (
+      !isRecord(em) ||
+      typeof em.exercise_id !== 'string' ||
+      !customExIds.has(em.exercise_id)
+    ) {
+      return {
+        ok: false,
+        error: 'Integridad rota: "custom_exercise_muscles" referencia un ejercicio inexistente.',
+      };
+    }
+  }
+
+  const routineIds = new Set<string>();
+  for (const r of data.routines) {
+    if (!isRecord(r) || typeof r.id !== 'string' || !r.id || typeof r.name !== 'string') {
+      return { ok: false, error: 'Registro inválido en "routines".' };
+    }
+    routineIds.add(r.id);
+  }
+
+  for (const re of data.routine_exercises) {
+    if (
+      !isRecord(re) ||
+      typeof re.id !== 'string' ||
+      typeof re.routine_id !== 'string' ||
+      !routineIds.has(re.routine_id)
+    ) {
+      return {
+        ok: false,
+        error: 'Integridad rota: "routine_exercises" referencia una rutina inexistente.',
+      };
+    }
+  }
+
+  const sessionIds = new Set<string>();
+  for (const s of data.workout_sessions) {
+    if (!isRecord(s) || typeof s.id !== 'string' || !s.id || typeof s.name !== 'string') {
+      return { ok: false, error: 'Registro inválido en "workout_sessions".' };
+    }
+    sessionIds.add(s.id);
+  }
+
+  const workoutExIds = new Set<string>();
+  for (const we of data.workout_exercises) {
+    if (
+      !isRecord(we) ||
+      typeof we.id !== 'string' ||
+      typeof we.session_id !== 'string' ||
+      !sessionIds.has(we.session_id)
+    ) {
+      return {
+        ok: false,
+        error: 'Integridad rota: "workout_exercises" referencia una sesión inexistente.',
+      };
+    }
+    workoutExIds.add(we.id);
+  }
+
+  for (const st of data.workout_sets) {
+    if (
+      !isRecord(st) ||
+      typeof st.id !== 'string' ||
+      typeof st.workout_exercise_id !== 'string' ||
+      !workoutExIds.has(st.workout_exercise_id)
+    ) {
+      return {
+        ok: false,
+        error: 'Integridad rota: "workout_sets" referencia un ejercicio de sesión inexistente.',
+      };
+    }
+  }
+
+  const exportedAt =
+    typeof parsed.exported_at === 'string' && parsed.exported_at
+      ? parsed.exported_at
+      : new Date().toISOString();
+
+  return {
+    ok: true,
+    payload: {
+      schema_version: BACKUP_SCHEMA_VERSION,
+      exported_at: exportedAt,
+      app_version:
+        typeof parsed.app_version === 'string'
+          ? parsed.app_version
+          : BACKUP_APP_VERSION,
+      data,
+    },
+    summary: {
+      exportedAt,
+      routinesCount: data.routines.length,
+      sessionsCount: data.workout_sessions.length,
+      setsCount: data.workout_sets.length,
+      customExercisesCount: data.custom_exercises.length,
+    },
+  };
+}

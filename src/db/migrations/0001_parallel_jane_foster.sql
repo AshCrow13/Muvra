@@ -1,0 +1,1 @@
+ALTER TABLE `routines` ADD `scheduled_days` text DEFAULT '[]' NOT NULL;

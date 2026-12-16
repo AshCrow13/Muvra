@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "Muvra",
+    "slug": "muvra",
+    "version": "1.0.0",
+    "scheme": "muvra",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#09090B"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.muvra.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#09090B",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-notifications",
+        {
+          "color": "#10B981"
+        }
+      ],
+      "expo-status-bar",
+      "expo-splash-screen"
+    ],
+    "web": {
+      "bundler": "metro",
+      "name": "Muvra",
+      "shortName": "Muvra",
+      "description": "100% Offline Local-First Strength, Cardio & Mobility Tracker",
+      "themeColor": "#09090B",
+      "backgroundColor": "#09090B",
+      "display": "standalone",
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

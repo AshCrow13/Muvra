@@ -1,0 +1,189 @@
+[
+  {
+    "id": "incline_treadmill_walk",
+    "name": "Incline Treadmill Walk (Zone 2)",
+    "name_es": "Caminata en cinta con inclinación (Zona 2)",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "machine",
+    "category": "cardio",
+    "tracking_type": "duration",
+    "movement_pattern": "cardio",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.7,
+    "instructions": [
+      "Ajusta la cinta a una inclinación moderada (5–10%) y una velocidad firme que te permita caminar sin sujetarte de los pasamanos.",
+      "Mantén una postura erguida, paso natural apoyando del talón a la punta y respiración fluida.",
+      "Regula el ritmo en Zona 2 (RPE 4–6): debes poder mantener una conversación en frases completas."
+    ],
+    "common_mistakes": [
+      "Sujetarse con fuerza de las barras frontales inclinándose hacia atrás → baja la inclinación o velocidad para caminar suelto.",
+      "Subir demasiado la velocidad perdiendo el ritmo aeróbico moderado → usa la prueba del habla para sostener Zona 2."
+    ],
+    "images": ["incline_treadmill_walk/0.webp", "incline_treadmill_walk/1.webp"],
+    "muscles": [
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "calves", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "stationary_bike_zone2",
+    "name": "Stationary Bike (Zone 2)",
+    "name_es": "Bicicleta estática continua (Zona 2)",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "machine",
+    "category": "cardio",
+    "tracking_type": "duration",
+    "movement_pattern": "cardio",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.7,
+    "instructions": [
+      "Regula la altura del sillín a la altura de tu cadera de pie para lograr una ligera flexión de rodilla en el punto más bajo del pedal.",
+      "Pedalea con cadencia constante (~70–90 rpm) y resistencia moderada sin balancear la pelvis.",
+      "Mantén un esfuerzo continuo en Zona 2 (RPE 4–6, frases completas) durante la duración objetivo."
+    ],
+    "common_mistakes": [
+      "Sillín demasiado bajo sobrecargando la rodilla → ajústalo para extender casi por completo la pierna abajo.",
+      "Usar resistencia excesiva que fatigue prematuramente el cuádriceps → prioriza cadencia fluida y respiración cómoda."
+    ],
+    "images": ["stationary_bike_zone2/0.webp", "stationary_bike_zone2/1.webp"],
+    "muscles": [
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "hamstrings", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "calves", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "rowing_ergometer",
+    "name": "Rowing Ergometer (Aerobic)",
+    "name_es": "Remo ergómetro aeróbico",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "machine",
+    "category": "cardio",
+    "tracking_type": "duration",
+    "movement_pattern": "cardio",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.7,
+    "instructions": [
+      "Sujeta las correas en los pies, toma el maneral al ancho de hombros con espalda neutra y rodillas flexionadas al frente.",
+      "Inicia el empuje con las piernas, inclina levemente el torso atrás y termina jalando el maneral hacia el pecho bajo.",
+      "Retorna en orden inverso (brazos, torso, piernas) manteniendo un ritmo constante (RPE 5–7)."
+    ],
+    "common_mistakes": [
+      "Jalar primero con los brazos antes de extender las piernas → la fuerza principal nace del empuje de piernas.",
+      "Encorvar la zona lumbar al ir hacia adelante → bisagra limpia desde la cadera con espalda neutra."
+    ],
+    "images": ["rowing_ergometer/0.webp", "rowing_ergometer/1.webp"],
+    "muscles": [
+      { "muscle_id": "lats", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "middle back", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "biceps", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "elliptical_trainer",
+    "name": "Elliptical Trainer (Moderate)",
+    "name_es": "Elíptica a ritmo moderado",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "machine",
+    "category": "cardio",
+    "tracking_type": "duration",
+    "movement_pattern": "cardio",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.7,
+    "instructions": [
+      "Sube con ambos pies firmes en los pedales, sujeta los brazos móviles con postura erguida y mirada al frente.",
+      "Desliza de forma continua acompañando el movimiento con los brazos sin despegar los talones en exceso.",
+      "Sostén un esfuerzo moderado (RPE 4–6, prueba del habla fluida) durante todo el bloque."
+    ],
+    "common_mistakes": [
+      "Apoyar todo el peso sobre los brazos encorvando el torso → mantén el tronco erguido y el abdomen firme.",
+      "Poner resistencia mínima y rebotar demasiado rápido → usa resistencia suficiente para un pedaleo controlado."
+    ],
+    "images": ["elliptical_trainer/0.webp", "elliptical_trainer/1.webp"],
+    "muscles": [
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "calves", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "easy_jogging",
+    "name": "Easy Jogging (Zone 2)",
+    "name_es": "Trote suave continuo (Zona 2)",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "category": "cardio",
+    "tracking_type": "duration",
+    "movement_pattern": "cardio",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.7,
+    "instructions": [
+      "Inicia con 3–5 minutos de caminata rápida antes de pasar a un trote suave con zancada corta y silenciosa.",
+      "Mantén los hombros relajados, codos flexionados ~90° y pisada debajo del centro de gravedad.",
+      "Controla el ritmo en Zona 2 (RPE 4–6): si no puedes hablar en frases completas, alterna con caminata."
+    ],
+    "common_mistakes": [
+      "Alargar demasiado la zancada frenando con el talón → acorta el paso y aumenta ligeramente la cadencia.",
+      "Salir demasiado rápido desde el primer minuto → prioriza un ritmo sostenible durante todo el tiempo."
+    ],
+    "images": ["easy_jogging/0.webp", "easy_jogging/1.webp"],
+    "muscles": [
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "calves", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "hamstrings", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "stationary_bike_intervals",
+    "name": "Stationary Bike Intervals (Moderate HIIT)",
+    "name_es": "Intervalos en bicicleta estática (HIIT moderado)",
+    "force": "push",
+    "level": "intermediate",
+    "mechanic": "compound",
+    "equipment": "machine",
+    "category": "cardio",
+    "tracking_type": "duration",
+    "movement_pattern": "cardio",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.85,
+    "instructions": [
+      "Calienta 5 minutos pedaleando suave (RPE 3–4) con el sillín ajustado a la altura de tu cadera.",
+      "Alterna bloques rápidos de 30–60 s a intensidad vigorosa (RPE 8) con 60–90 s de pedaleo suave de recuperación.",
+      "Finaliza con 3–5 minutos de enfriamiento suave hasta normalizar la respiración."
+    ],
+    "common_mistakes": [
+      "Realizar los intervalos sin calentamiento previo → dedica siempre los primeros minutos a ritmo suave.",
+      "Programar intervalos el mismo día antes de pierna pesada → ubícalos en días separados o tras fuerza."
+    ],
+    "images": ["stationary_bike_intervals/0.webp", "stationary_bike_intervals/1.webp"],
+    "muscles": [
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "hamstrings", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  }
+]

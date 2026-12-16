@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <g id="layer_equipment"><rect x="120" y="390" width="300" height="18" rx="6" fill="#475569"/><rect x="150" y="408" width="16" height="52" fill="#475569"/><rect x="370" y="408" width="16" height="52" fill="#475569"/><circle cx="280" cy="300" r="26" fill="#475569" stroke="#CBD5E1" stroke-width="3"/></g>
+  <g id="layer_body" fill="#64748B" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="170" cy="355" r="24"/><rect x="195" y="345" width="150" height="36" rx="14"/><path d="M345 360 L415 395 L420 460" fill="none" stroke="#64748B" stroke-width="22"/><path d="M245 352 L215 315 L278 302" fill="none" stroke="#64748B" stroke-width="20"/></g>
+  <g id="layer_muscle_secondary" fill="#FB923C" opacity="0.40"><circle cx="245" cy="348" r="16"/></g>
+  <g id="layer_muscle_primary" fill="#EF4444" opacity="0.85"><rect x="215" y="340" width="60" height="26" rx="10"/></g>
+  <g id="layer_guides" stroke="#0EA5E9" stroke-width="4" fill="none" stroke-linecap="round"><line x1="330" y1="295" x2="330" y2="225"/><path d="M320 238 L330 222 L340 238"/></g>
+</svg>

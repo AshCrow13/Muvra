@@ -1,0 +1,104 @@
+[
+  {
+    "id": "abdominals",
+    "name_es": "Abdominales",
+    "svg_slug": "abs",
+    "base_recovery_hours": 36
+  },
+  {
+    "id": "abductors",
+    "name_es": "Abductores",
+    "svg_slug": "gluteal",
+    "base_recovery_hours": 48
+  },
+  {
+    "id": "adductors",
+    "name_es": "Aductores",
+    "svg_slug": "adductors",
+    "base_recovery_hours": 48
+  },
+  {
+    "id": "biceps",
+    "name_es": "Bíceps",
+    "svg_slug": "biceps",
+    "base_recovery_hours": 48
+  },
+  {
+    "id": "calves",
+    "name_es": "Gemelos / Pantorrillas",
+    "svg_slug": "calves",
+    "base_recovery_hours": 36
+  },
+  {
+    "id": "chest",
+    "name_es": "Pecho / Pectorales",
+    "svg_slug": "chest",
+    "base_recovery_hours": 48
+  },
+  {
+    "id": "forearms",
+    "name_es": "Antebrazos",
+    "svg_slug": "forearm",
+    "base_recovery_hours": 36
+  },
+  {
+    "id": "glutes",
+    "name_es": "Glúteos",
+    "svg_slug": "gluteal",
+    "base_recovery_hours": 72
+  },
+  {
+    "id": "hamstrings",
+    "name_es": "Isquiotibiales",
+    "svg_slug": "hamstring",
+    "base_recovery_hours": 72
+  },
+  {
+    "id": "lats",
+    "name_es": "Dorsales",
+    "svg_slug": "upper-back",
+    "base_recovery_hours": 48
+  },
+  {
+    "id": "lower back",
+    "name_es": "Lumbar / Espalda baja",
+    "svg_slug": "lower-back",
+    "base_recovery_hours": 72
+  },
+  {
+    "id": "middle back",
+    "name_es": "Espalda media",
+    "svg_slug": "upper-back",
+    "base_recovery_hours": 48
+  },
+  {
+    "id": "neck",
+    "name_es": "Cuello",
+    "svg_slug": "neck",
+    "base_recovery_hours": 36
+  },
+  {
+    "id": "quadriceps",
+    "name_es": "Cuádriceps",
+    "svg_slug": "quadriceps",
+    "base_recovery_hours": 72
+  },
+  {
+    "id": "shoulders",
+    "name_es": "Hombros / Deltoides",
+    "svg_slug": "deltoids",
+    "base_recovery_hours": 48
+  },
+  {
+    "id": "traps",
+    "name_es": "Trapecios",
+    "svg_slug": "trapezius",
+    "base_recovery_hours": 48
+  },
+  {
+    "id": "triceps",
+    "name_es": "Tríceps",
+    "svg_slug": "triceps",
+    "base_recovery_hours": 48
+  }
+]

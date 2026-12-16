@@ -1,0 +1,10 @@
+art/blender/
+art/silhouettes/
+art/brand/
+__tests__/
+docs/auditoria_catalogo.csv
+docs/GUIA_*.md
+docs/PROTOCOLO_*.md
+docs/WIREFRAMES_*.md
+docs/AUDITORIA_*.md
+docs/privacy-policy.html

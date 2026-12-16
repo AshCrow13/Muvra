@@ -1,0 +1,627 @@
+[
+  {
+    "id": "band_chest_press",
+    "name": "Resistance Band Chest Press",
+    "name_es": "Press de pecho con banda elástica",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "bands",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "push_horizontal",
+    "load_input_mode": "total",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.85,
+    "instructions": [
+      "Ancla la banda a la altura del pecho detrás de ti (o pásala por la espalda) y toma los extremos con ambas manos.",
+      "Adelanta un pie para estabilizar la postura y mantén el abdomen firme con codos a ~45°.",
+      "Empuja hacia adelante exhalando hasta extender los codos y contrae el pectoral.",
+      "Regresa de forma controlada (~2–3 s) resistiendo la tensión de la banda sin encoger los hombros."
+    ],
+    "common_mistakes": [
+      "Dejar que la banda tire de los hombros hacia atrás sin control → frena el retorno de forma activa.",
+      "Elevar los codos a 90° → mantenlos cómodamente por debajo de la línea de los hombros."
+    ],
+    "images": ["band_chest_press/0.webp", "band_chest_press/1.webp"],
+    "muscles": [
+      { "muscle_id": "chest", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "triceps", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "shoulders", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "band_seated_row",
+    "name": "Resistance Band Seated Row",
+    "name_es": "Remo sentado con banda elástica",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "bands",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "pull_horizontal",
+    "load_input_mode": "total",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.85,
+    "instructions": [
+      "Siéntate en el suelo con las piernas extendidas, rodea los pies con la banda y sujeta los extremos con espalda recta.",
+      "Ajusta el agarre para tener tensión desde el inicio con los brazos estirados.",
+      "Tira llevando los codos hacia atrás junto a las costillas y junta las escápulas exhalando.",
+      "Extiende los brazos de forma controlada (~2–3 s) sin encorvar la zona lumbar."
+    ],
+    "common_mistakes": [
+      "Encorvar la espalda al estirar los brazos → mantén el pecho alto durante toda la serie.",
+      "Subir los hombros hacia las orejas al tirar → mantén las escápulas bajas."
+    ],
+    "images": ["band_seated_row/0.webp", "band_seated_row/1.webp"],
+    "muscles": [
+      { "muscle_id": "middle back", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "lats", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "biceps", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "forearms", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "band_lat_pulldown",
+    "name": "Resistance Band Lat Pulldown",
+    "name_es": "Jalón al pecho con banda elástica",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "bands",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "pull_vertical",
+    "load_input_mode": "total",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.85,
+    "instructions": [
+      "Ancla la banda en un punto alto firme y colócate de rodillas o sentado debajo mirando al anclaje.",
+      "Sujeta la banda con ambas manos algo más anchas que los hombros y brazos extendidos arriba.",
+      "Tira llevando los codos hacia abajo y los costados del torso hasta acercar las manos a la parte alta del pecho.",
+      "Controla el ascenso (~2–3 s) manteniendo el torso estable y los dorsales activos."
+    ],
+    "common_mistakes": [
+      "Arquear en exceso la zona lumbar → activa el abdomen manteniendo las costillas alineadas.",
+      "Tirar solo flexionando las muñecas → dirige el movimiento desde los codos hacia las caderas."
+    ],
+    "images": ["band_lat_pulldown/0.webp", "band_lat_pulldown/1.webp"],
+    "muscles": [
+      { "muscle_id": "lats", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "middle back", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "biceps", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "band_overhead_press",
+    "name": "Resistance Band Overhead Press",
+    "name_es": "Press de hombros de pie con banda elástica",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "bands",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "push_vertical",
+    "load_input_mode": "total",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.9,
+    "instructions": [
+      "Pisa el centro de la banda con ambos pies al ancho de cadera y lleva las manos frente a los hombros.",
+      "Contrae glúteos y abdomen para evitar que la espalda baja se arquee.",
+      "Empuja hacia arriba por encima de la cabeza exhalando hasta extender los codos sin bloquearlos con golpe.",
+      "Baja de forma controlada (~2–3 s) resistiendo la tracción de la banda hacia abajo."
+    ],
+    "common_mistakes": [
+      "Empujar la banda hacia adelante en lugar de vertical → pasa la cabeza ligeramente atrás al subir para alinear la carga.",
+      "Arquear la zona lumbar → mantén glúteos y abdomen firmes."
+    ],
+    "images": ["band_overhead_press/0.webp", "band_overhead_press/1.webp"],
+    "muscles": [
+      { "muscle_id": "shoulders", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "triceps", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "abdominals", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "band_pull_apart",
+    "name": "Resistance Band Pull-Apart",
+    "name_es": "Aperturas horizontales con banda (Band pull-apart)",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "bands",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "isolation_upper",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.75,
+    "instructions": [
+      "De pie, sostén la banda al frente a la altura del pecho con brazos extendidos y palmas hacia abajo.",
+      "Mantén los hombros bajos y el abdomen activo para no arquear la espalda.",
+      "Separa las manos llevando los brazos hacia los lados exhalando hasta que la banda roce el pecho y las escápulas se junten.",
+      "Vuelve al centro de manera controlada (~2 s) manteniendo tensión continua en la banda."
+    ],
+    "common_mistakes": [
+      "Encoger los trapecios superiores → mantén el cuello largo y los hombros abajo.",
+      "Doblar los codos para acortar la palanca → conserva los brazos casi rectos."
+    ],
+    "images": ["band_pull_apart/0.webp", "band_pull_apart/1.webp"],
+    "muscles": [
+      { "muscle_id": "shoulders", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "middle back", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "traps", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "band_bicep_curl",
+    "name": "Resistance Band Bicep Curl",
+    "name_es": "Curl de bíceps con banda elástica",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "bands",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "isolation_upper",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.75,
+    "instructions": [
+      "Pisa el centro de la banda con ambos pies y toma los extremos con agarre supino y brazos extendidos.",
+      "Pega los codos a los costados del torso y estabiliza el abdomen.",
+      "Flexiona los codos exhalando llevando las manos hacia los hombros y sostén 1 segundo arriba.",
+      "Desciende de forma controlada (~2–3 s) resistiendo la tensión elástica."
+    ],
+    "common_mistakes": [
+      "Adelantar los codos al subir → mantenlos fijos a los lados de las costillas.",
+      "Perder tensión abajo → ajusta la separación de pies para mantener resistencia en todo el rango."
+    ],
+    "images": ["band_bicep_curl/0.webp", "band_bicep_curl/1.webp"],
+    "muscles": [
+      { "muscle_id": "biceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "forearms", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "band_triceps_pushdown",
+    "name": "Resistance Band Triceps Pushdown",
+    "name_es": "Extensión de tríceps con banda elástica",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "bands",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "isolation_upper",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.75,
+    "instructions": [
+      "Ancla la banda en un punto alto firme y toma los extremos con las palmas enfrentadas o hacia abajo.",
+      "Pega los codos a los costados del torso con el pecho erguido.",
+      "Extiende los antebrazos hacia abajo exhalando hasta estirar los codos y apretar los tríceps.",
+      "Regresa flexionando los codos de forma controlada (~2 s) sin despegarlos del cuerpo."
+    ],
+    "common_mistakes": [
+      "Subir los codos al retornar → mantenlos bloqueados junto al tronco.",
+      "Inclinar demasiado el torso hacia adelante → usa una tensión que permita trabajar erguido."
+    ],
+    "images": ["band_triceps_pushdown/0.webp", "band_triceps_pushdown/1.webp"],
+    "muscles": [
+      { "muscle_id": "triceps", "role": "primary", "activation_factor": 1.0 }
+    ]
+  },
+  {
+    "id": "band_pallof_press",
+    "name": "Resistance Band Pallof Press",
+    "name_es": "Press Pallof antirrotación con banda elástica",
+    "force": "static",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "bands",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "core",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.75,
+    "instructions": [
+      "Ancla la banda lateralmente a la altura del pecho, sepárate de lado para generar tensión y sujétala al centro del esternón.",
+      "Flexiona levemente las rodillas, activa glúteos y abdomen para evitar girar hacia el anclaje.",
+      "Extiende ambos brazos al frente exhalando y sostén 1–2 segundos manteniendo el torso completamente recto.",
+      "Regresa las manos al pecho de forma controlada y repite para ambos lados."
+    ],
+    "common_mistakes": [
+      "Dejar que la banda rote los hombros o la cadera → da un paso más cerca si pierdes la alineación.",
+      "Encoger los hombros al extender → mantén los hombros bajos y relajados."
+    ],
+    "images": ["band_pallof_press/0.webp", "band_pallof_press/1.webp"],
+    "muscles": [
+      { "muscle_id": "abdominals", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "shoulders", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "band_good_morning",
+    "name": "Resistance Band Good Morning",
+    "name_es": "Buenos días con banda elástica",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "bands",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "hinge",
+    "load_input_mode": "total",
+    "default_rest_seconds": 90,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.85,
+    "instructions": [
+      "Pisa la banda con ambos pies al ancho de cadera y pasa el otro extremo por detrás de la nuca apoyado sobre los trapecios.",
+      "Desbloquea ligeramente las rodillas, mantén el pecho alto y la espalda neutra.",
+      "Inhala y empuja la cadera hacia atrás inclinando el torso (~2–3 s) hasta sentir tensión en isquiotibiales.",
+      "Extiende la cadera hacia adelante apretando los glúteos exhalando al volver erguido."
+    ],
+    "common_mistakes": [
+      "Apoyar la banda sobre las vértebras del cuello en lugar de los hombros → colócala firme sobre la parte alta de la espalda y sujétala con las manos.",
+      "Redondear la espalda al bajar → detén la inclinación mientras mantengas la espalda plana."
+    ],
+    "images": ["band_good_morning/0.webp", "band_good_morning/1.webp"],
+    "muscles": [
+      { "muscle_id": "hamstrings", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "lower back", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "band_glute_bridge",
+    "name": "Banded Glute Bridge",
+    "name_es": "Puente de glúteos con banda elástica",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "bands",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "hinge",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.8,
+    "instructions": [
+      "Acuéstate boca arriba con una minibanda o banda elástica alrededor de los muslos justo encima de las rodillas.",
+      "Apoya los pies al ancho de cadera y mantén una ligera tensión hacia afuera abriendo las rodillas.",
+      "Empuja con los talones exhalando para elevar la cadera hasta alinear rodillas, pelvis y hombros.",
+      "Sostén 1 segundo apretando glúteos y desciende de forma controlada (~2 s) sin perder tensión en la banda."
+    ],
+    "common_mistakes": [
+      "Dejar que las rodillas se junten hacia adentro → mantén la presión constante contra la banda.",
+      "Arquear en exceso la zona lumbar arriba → mantén las costillas abajo y el abdomen activo."
+    ],
+    "images": ["band_glute_bridge/0.webp", "band_glute_bridge/1.webp"],
+    "muscles": [
+      { "muscle_id": "glutes", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "abductors", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "hamstrings", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "bird_dog",
+    "name": "Bird-Dog Core Stability",
+    "name_es": "Perro de caza (Bird-dog) de estabilidad",
+    "force": "static",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "core",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.7,
+    "instructions": [
+      "Colócate en cuadrupedia con manos bajo los hombros, rodillas bajo las caderas y columna neutra.",
+      "Activa suavemente el abdomen para estabilizar la zona lumbar.",
+      "Extiende simultáneamente un brazo al frente y la pierna contraria atrás exhalando, sin rotar la pelvis.",
+      "Sostén 1–2 segundos, regresa de forma controlada y alterna de lado."
+    ],
+    "common_mistakes": [
+      "Elevar demasiado la pierna arqueando la espalda baja → busca alargar el cuerpo en línea horizontal.",
+      "Girar la cadera hacia el lado de la pierna elevada → mantén ambos huesos de la pelvis apuntando al suelo."
+    ],
+    "images": ["bird_dog/0.webp", "bird_dog/1.webp"],
+    "muscles": [
+      { "muscle_id": "abdominals", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "lower back", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "glutes", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "bicycle_crunch",
+    "name": "Bicycle Crunch",
+    "name_es": "Abdominales bicicleta controlados",
+    "force": "pull",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "bodyweight_reps",
+    "movement_pattern": "core",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.8,
+    "instructions": [
+      "Acuéstate boca arriba con la zona lumbar pegada al suelo, manos ligeras detrás de la cabeza y piernas elevadas a 90°.",
+      "Exhala y rota el tronco llevando el hombro hacia la rodilla contraria mientras extiendes la otra pierna al frente.",
+      "Alterna de lado de forma fluida y controlada (~1–2 s por lado) sintiendo la contracción de oblicuos y abdomen."
+    ],
+    "common_mistakes": [
+      "Tirar del cuello con las manos → mantén los dedos apenas rozando la cabeza y rota desde el torso.",
+      "Hacer el movimiento muy rápido por inercia → frena cada repetición para activar bien el abdomen."
+    ],
+    "images": ["bicycle_crunch/0.webp", "bicycle_crunch/1.webp"],
+    "muscles": [
+      { "muscle_id": "abdominals", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "quadriceps", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "mountain_climbers",
+    "name": "Mountain Climbers",
+    "name_es": "Escaladores (Mountain climbers)",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "category": "strength",
+    "tracking_type": "duration",
+    "movement_pattern": "core",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.9,
+    "instructions": [
+      "Colócate en posición de plancha alta con manos bajo los hombros, abdomen firme y cuerpo recto.",
+      "Lleva una rodilla hacia el pecho sin elevar la cadera y regrésala atrás mientras alternas con la otra pierna.",
+      "Mantén un ritmo continuo y controlado durante el tiempo objetivo respirando con fluidez."
+    ],
+    "common_mistakes": [
+      "Levantar demasiado los glúteos perdiendo la línea de plancha → mantén los hombros sobre las muñecas.",
+      "Rebotar sin control lumbar → activa el abdomen en todo momento."
+    ],
+    "images": ["mountain_climbers/0.webp", "mountain_climbers/1.webp"],
+    "muscles": [
+      { "muscle_id": "abdominals", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "shoulders", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "quadriceps", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "hip_flexor_stretch",
+    "name": "Half-Kneeling Hip Flexor Stretch",
+    "name_es": "Estiramiento de flexores de cadera en zancada",
+    "force": "static",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "category": "stretching",
+    "tracking_type": "duration",
+    "movement_pattern": "isolation_lower",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 30,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.6,
+    "instructions": [
+      "Apoya una rodilla en el suelo (sobre colchoneta) y adelanta el otro pie formando un ángulo de 90°.",
+      "Contrae el glúteo de la pierna trasera y bascula suavemente la pelvis hacia arriba manteniendo el torso erguido.",
+      "Sostén el estiramiento cómodo en la parte frontal de la cadera respirando lento y profundo, luego cambia de lado."
+    ],
+    "common_mistakes": [
+      "Arquear en exceso la espalda baja para ir más adelante → mantén la pelvis neutra apretando abdomen y glúteo.",
+      "Forzar hasta sentir molestia aguda → quédate en una tensión suave y agradable."
+    ],
+    "images": ["hip_flexor_stretch/0.webp", "hip_flexor_stretch/1.webp"],
+    "muscles": [
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "hamstring_stretch",
+    "name": "Seated Single-Leg Hamstring Stretch",
+    "name_es": "Estiramiento de isquiotibiales sentado",
+    "force": "static",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "category": "stretching",
+    "tracking_type": "duration",
+    "movement_pattern": "isolation_lower",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 30,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.6,
+    "instructions": [
+      "Siéntate en el suelo o borde de un banco con una pierna extendida al frente y la otra flexionada cómodamente.",
+      "Mantén la espalda erguida e inclina el tronco suavemente desde la cadera hacia la pierna extendida.",
+      "Sostén el estiramiento moderado en la parte posterior del muslo respirando tranquilo durante el tiempo objetivo."
+    ],
+    "common_mistakes": [
+      "Encorvar la espalda para llegar más lejos con las manos → inclínate desde la cadera con pecho abierto.",
+      "Hacer rebotes rápidos → mantén la postura estática y relajada."
+    ],
+    "images": ["hamstring_stretch/0.webp", "hamstring_stretch/1.webp"],
+    "muscles": [
+      { "muscle_id": "hamstrings", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "calves", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "thoracic_open_book_stretch",
+    "name": "Thoracic Open-Book Rotation",
+    "name_es": "Movilidad torácica lateral (Libro abierto)",
+    "force": "static",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "category": "stretching",
+    "tracking_type": "duration",
+    "movement_pattern": "core",
+    "load_input_mode": "per_side",
+    "default_rest_seconds": 30,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.6,
+    "instructions": [
+      "Acuéstate de lado con las rodillas flexionadas a 90° juntas al frente y los brazos estirados uno sobre otro.",
+      "Abre el brazo superior dibujando un arco amplio hacia el lado contrario acompañando con la mirada, sin despegar las rodillas.",
+      "Exhala en la apertura máxima sosteniendo unos segundos y repite de forma pausada por ambos lados."
+    ],
+    "common_mistakes": [
+      "Dejar que la rodilla superior se levante del suelo → mantenla apoyada para que la rotación ocurra en la espalda alta.",
+      "Forzar el hombro contra el suelo si no llega → respeta tu movilidad natural."
+    ],
+    "images": ["thoracic_open_book_stretch/0.webp", "thoracic_open_book_stretch/1.webp"],
+    "muscles": [
+      { "muscle_id": "middle back", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "chest", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "abdominals", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "chest_doorway_stretch",
+    "name": "Standing Chest Doorway Stretch",
+    "name_es": "Estiramiento de pectoral en marco o pared",
+    "force": "static",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "category": "stretching",
+    "tracking_type": "duration",
+    "movement_pattern": "isolation_upper",
+    "load_input_mode": "total",
+    "default_rest_seconds": 30,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.6,
+    "instructions": [
+      "Coloca el antebrazo apoyado en un marco de puerta o columna con el codo a la altura del hombro (~90°).",
+      "Da un paso suave hacia adelante y gira ligeramente el pecho hacia el lado contrario hasta sentir estiramiento en el pectoral.",
+      "Sostén la postura respirando de forma relajada durante el tiempo objetivo y cambia de lado."
+    ],
+    "common_mistakes": [
+      "Adelantar demasiado el hombro sintiendo presión frontal → reduce la inclinación y mantén la escápula estable.",
+      "Contener la respiración → inhala y exhala lento para relajar la musculatura."
+    ],
+    "images": ["chest_doorway_stretch/0.webp", "chest_doorway_stretch/1.webp"],
+    "muscles": [
+      { "muscle_id": "chest", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "shoulders", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "jump_rope",
+    "name": "Jump Rope (Aerobic Intervals)",
+    "name_es": "Salto a la comba (Cuerda aeróbica)",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "other",
+    "category": "cardio",
+    "tracking_type": "duration",
+    "movement_pattern": "cardio",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.85,
+    "instructions": [
+      "Sostén los mangos de la cuerda con codos pegados a los costados y gira desde las muñecas, no desde los hombros.",
+      "Realiza saltos cortos y elásticos aterrizando suavemente sobre la parte delantera de los pies.",
+      "Alterna bloques continuos o intervalos cómodos manteniendo una respiración constante y postura erguida."
+    ],
+    "common_mistakes": [
+      "Saltar demasiado alto encogiendo las rodillas → basta despegar unos pocos centímetros del suelo.",
+      "Abrir demasiado los brazos acortando la cuerda → mantén las manos cerca de la altura de la cadera."
+    ],
+    "images": ["jump_rope/0.webp", "jump_rope/1.webp"],
+    "muscles": [
+      { "muscle_id": "calves", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "quadriceps", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "shoulders", "role": "secondary", "activation_factor": 0.25 },
+      { "muscle_id": "forearms", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  },
+  {
+    "id": "stair_climber",
+    "name": "Stair Climber (Zone 2–3)",
+    "name_es": "Escaladora continua (Zona 2–3)",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "machine",
+    "category": "cardio",
+    "tracking_type": "duration",
+    "movement_pattern": "cardio",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.8,
+    "instructions": [
+      "Selecciona una velocidad moderada en la escaladora y apoya toda la planta de cada pie en los peldaños.",
+      "Mantén el torso erguido usando los pasamanos solo como referencia ligera de equilibrio.",
+      "Sostén un paso rítmico y fluido en Zona 2–3 (RPE 5–7) durante el tiempo objetivo."
+    ],
+    "common_mistakes": [
+      "Volcar el peso corporal sobre las barras frontales → reduce el ritmo para trabajar erguido.",
+      "Subir de puntillas cargando en exceso los gemelos → apoya el pie completo en cada escalón."
+    ],
+    "images": ["stair_climber/0.webp", "stair_climber/1.webp"],
+    "muscles": [
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "glutes", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "calves", "role": "secondary", "activation_factor": 0.5 }
+    ]
+  },
+  {
+    "id": "brisk_outdoor_walk",
+    "name": "Brisk Walk (Zone 2)",
+    "name_es": "Caminata rápida continua (Zona 2)",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "category": "cardio",
+    "tracking_type": "duration",
+    "movement_pattern": "cardio",
+    "load_input_mode": "total",
+    "default_rest_seconds": 60,
+    "default_weight_increment_kg": 0,
+    "fatigue_multiplier": 0.65,
+    "instructions": [
+      "Camina a paso vivo y constante manteniendo una postura erguida, mirada al frente y balanceo natural de brazos.",
+      "Apoya primero el talón y realiza una transición fluida hasta impulsar con la punta del pie.",
+      "Regula la velocidad usando la prueba del habla (RPE 4–5): puedes hablar en frases completas sintiendo un ritmo cardíaco activo."
+    ],
+    "common_mistakes": [
+      "Dar zancadas demasiado largas frenando el paso → opta por una cadencia ágil con pasos naturales.",
+      "Encorvar los hombros mirando el teléfono → mantén el pecho abierto y respiración fluida."
+    ],
+    "images": ["brisk_outdoor_walk/0.webp", "brisk_outdoor_walk/1.webp"],
+    "muscles": [
+      { "muscle_id": "quadriceps", "role": "primary", "activation_factor": 1.0 },
+      { "muscle_id": "calves", "role": "secondary", "activation_factor": 0.5 },
+      { "muscle_id": "glutes", "role": "secondary", "activation_factor": 0.25 }
+    ]
+  }
+]
