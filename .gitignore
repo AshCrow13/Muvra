@@ -19,3 +19,12 @@ coverage/
 *.log
 *.apk
 *.aab
+
+# Documentación interna / archivos derivados (se conservan en local, no se suben a GitHub)
+docs/PLAN_ARQUITECTURA.md
+docs/WIREFRAMES_MVP.md
+docs/GUIA_ASSETS_VISUALES.md
+docs/GUIA_PUBLICACION_PLAY_STORE.md
+docs/PROTOCOLO_CURACION_CATALOGO.md
+docs/AUDITORIA_DIRECTRICES_Y_CATALOGO.md
+docs/auditoria_catalogo.csv

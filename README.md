@@ -63,7 +63,7 @@ muvra/
 ├── app/                   # Rutas Expo Router (5 pestañas + entrenamiento, planes, rutina, ejercicio, ajustes)
 ├── art/                   # Fuentes editables fuera del bundle (brand SVG, siluetas SVG)
 ├── assets/                # Iconos de marca PNG y fallbacks WebP (600x600)
-├── docs/                  # Directrices científicas, protocolo de curación, auditoría, screenshots y privacy-policy.html
+├── docs/                  # Directrices científicas, capturas de pantalla y privacy-policy.html
 ├── scripts/               # CLI de curación/validación de catálogo (curate-exercises.mjs) y marca (build-brand-assets.mjs)
 ├── src/
 │   ├── components/        # BodyMap, SimpleBarChart, SimpleLineChart, ExerciseVisualCard, RestTimerBanner
@@ -80,13 +80,10 @@ muvra/
 
 ## Rigor científico y estrategia *Clean-Room*
 
-El proyecto cuenta con documentación técnica y científica verificada en PubMed/DOI (25 referencias en la guía kinesiológica y 7 en la guía de planes/cardio) y una auditoría formal de concordancia:
+El proyecto cuenta con documentación técnica y científica verificada en PubMed/DOI (25 referencias en la guía kinesiológica y 7 en la guía de planes/cardio):
 
 - [Guía Kinesiológica, Biomecánica y de Carga](docs/GUIA_KINESIOLOGIA_Y_CARGA.md)
 - [Guía de Planes Predefinidos y Cardio](docs/GUIA_PLANES_Y_CARDIO.md)
-- [Protocolo de Curación del Catálogo](docs/PROTOCOLO_CURACION_CATALOGO.md)
-- [Guía de Assets Visuales (Siluetas MVP → Renders 3D)](docs/GUIA_ASSETS_VISUALES.md)
-- [Auditoría Documentada de Directrices y Catálogo](docs/AUDITORIA_DIRECTRICES_Y_CATALOGO.md)
 - [Política de Privacidad HTML (lista para GitHub Pages)](docs/privacy-policy.html)
 
 Todos los textos técnicos (`instructions`, `common_mistakes`) y recursos visuales fueron creados desde cero bajo estrategia *clean-room* (sin código ni imágenes de repositorios AGPL-3.0 o fotografías de terceros).
@@ -114,8 +111,6 @@ npm run db:generate        # Genera migraciones SQL de Drizzle ORM
 npx eas build -p android --profile preview
 npx eas build -p android --profile production
 ```
-
-Consulta [docs/GUIA_PUBLICACION_PLAY_STORE.md](docs/GUIA_PUBLICACION_PLAY_STORE.md) para la guía completa de compilación y ficha de tienda.
 
 ---
 
