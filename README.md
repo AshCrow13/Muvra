@@ -20,6 +20,10 @@
   <strong>Idioma / Language:</strong> <strong>Español</strong> | <a href="README.en.md">English</a>
 </p>
 
+<p align="center">
+  <strong>Demo Web en vivo:</strong> <a href="https://muvra.ashcrow13.workers.dev">muvra.ashcrow13.workers.dev</a> <sub>(incluye botón de <em>Datos Demo</em> en 1 clic)</sub>
+</p>
+
 > **Alcance deportivo (no médico):** Todas las métricas de carga muscular, recuperación orientativa, volumen semanal y 1RM estimado son guías deportivas informativas y no sustituyen el criterio de un médico, kinesiólogo o entrenador calificado.
 
 ---
@@ -108,7 +112,7 @@ npx expo start --android
 npm run check
 
 # 4. Otros scripts de mantenimiento
-npm run build:web          # Exporta bundle web estático en dist/ (compatible con Cloudflare Pages)
+npm run build:web          # Exporta bundle web estático en dist/ (compatible con Cloudflare Workers / Pages)
 npm run brand:build        # Regenera los 6 iconos/splash PNG desde art/brand/*.svg
 npm run db:generate        # Genera migraciones SQL de Drizzle ORM
 

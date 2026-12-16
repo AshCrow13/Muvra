@@ -20,6 +20,10 @@
   <strong>Language / Idioma:</strong> <a href="README.md">Español</a> | <strong>English</strong>
 </p>
 
+<p align="center">
+  <strong>Live Web Demo:</strong> <a href="https://muvra.ashcrow13.workers.dev">muvra.ashcrow13.workers.dev</a> <sub>(includes 1-click <em>Demo Data</em> mode)</sub>
+</p>
+
 > **Sports Scope Notice (Non-Medical):** All muscular load, recovery guide, weekly volume, and estimated 1RM metrics are informational sports guidelines only and do not replace medical, physiotherapy, or qualified coaching advice.
 
 ---
@@ -108,7 +112,7 @@ npx expo start --android
 npm run check
 
 # 4. Maintenance scripts
-npm run build:web          # Export static web bundle to dist/ (Cloudflare Pages compatible)
+npm run build:web          # Export static web bundle to dist/ (Cloudflare Workers / Pages compatible)
 npm run brand:build        # Regenerate the 6 brand PNGs from art/brand/*.svg
 npm run db:generate        # Generate Drizzle ORM SQL migrations
 
