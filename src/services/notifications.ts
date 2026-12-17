@@ -19,9 +19,11 @@ export async function setupNotificationChannel(
 ): Promise<boolean> {
   try {
     if (Platform.OS === 'android') {
+      const androidImportanceHigh =
+        (Notifications as { AndroidImportance?: { HIGH: number } }).AndroidImportance?.HIGH ?? 4;
       await Notifications.setNotificationChannelAsync(REST_TIMER_CHANNEL_ID, {
         name: lang === 'en' ? 'Rest timer' : 'Temporizador de descanso',
-        importance: Notifications.AndroidImportance.HIGH,
+        importance: androidImportanceHigh,
         sound: 'default',
         vibrationPattern: [0, 250, 150, 250],
       });

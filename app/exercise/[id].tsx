@@ -1,15 +1,12 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SimpleLineChart, type LineChartDatum } from '@/components/charts/SimpleLineChart';
 import { ExerciseVisualCard } from '@/components/workout/ExerciseVisualCard';
-import { getExerciseById, type ExerciseModel } from '@/db/repositories/exerciseRepository';
-import {
-  getExerciseHistory,
-  type ExerciseHistoryEntry,
-} from '@/db/repositories/workoutRepository';
+import { getExerciseById } from '@/db/repositories/exerciseRepository';
+import { getExerciseHistory } from '@/db/repositories/workoutRepository';
 import { estimateOneRepMax } from '@/domain/oneRepMax';
 import { formatWeight, getLoadUnitLabel, toDisplayWeight } from '@/domain/units';
 import { useTranslation } from '@/i18n/useTranslation';
@@ -20,15 +17,9 @@ export default function ExerciseDetailScreen() {
   const router = useRouter();
   const settings = useSettingsStore((s) => s.settings);
   const { lang, t, exerciseName, muscleName } = useTranslation();
-  const [exercise, setExercise] = useState<ExerciseModel | null>(null);
-  const [history, setHistory] = useState<ExerciseHistoryEntry[]>([]);
+  const exercise = useMemo(() => (id ? getExerciseById(id) : null), [id]);
+  const history = useMemo(() => (id ? getExerciseHistory(id, 25) : []), [id]);
   const [tab, setTab] = useState<'technique' | 'history'>('technique');
-
-  useEffect(() => {
-    if (!id) return;
-    setExercise(getExerciseById(id));
-    setHistory(getExerciseHistory(id, 25));
-  }, [id]);
 
   const chartData: LineChartDatum[] = useMemo(() => {
     if (!exercise || history.length === 0) return [];
@@ -66,7 +57,7 @@ export default function ExerciseDetailScreen() {
       .sort((a, b) => a.ts - b.ts)
       .slice(-8)
       .map((p) => ({ label: p.label, value: p.val }));
-  }, [exercise, history, settings.current_bodyweight_kg, settings.weight_unit]);
+  }, [exercise, history, settings.current_bodyweight_kg, settings.weight_unit, lang]);
 
   if (!exercise) {
     return (

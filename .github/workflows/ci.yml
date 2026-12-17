@@ -26,6 +26,11 @@ jobs:
       - name: Validate exercise catalog (clean-room & schema)
         run: npm run catalog:validate
 
+      - name: Lint with Expo ESLint
+        env:
+          EXPO_NO_TELEMETRY: "1"
+        run: npm run lint
+
       - name: TypeScript typecheck
         run: npm run typecheck
 

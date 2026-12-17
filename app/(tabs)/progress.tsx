@@ -120,17 +120,18 @@ export default function ProgressScreen() {
     };
   }, [selectedSlug, fatigueResults, volumeResults, isEn, muscleName]);
 
+  const [nowMs] = useState(() => Date.now());
+
   // Gráfico 1: Volumen total de series por semana (últimas 4 semanas)
   const weeklyBars: BarChartDatum[] = useMemo(() => {
-    const now = Date.now();
     const weekMs = 7 * 24 * 3_600_000;
     const labels = isEn
       ? ['Wk -3', 'Wk -2', 'Wk -1', 'Current']
       : ['Sem -3', 'Sem -2', 'Sem -1', 'Actual'];
     return labels.map((label, idx) => {
       const offsetFromEnd = 3 - idx;
-      const start = now - (offsetFromEnd + 1) * weekMs;
-      const end = now - offsetFromEnd * weekMs;
+      const start = nowMs - (offsetFromEnd + 1) * weekMs;
+      const end = nowMs - offsetFromEnd * weekMs;
       const count = analyticsSets.filter(
         (s) =>
           s.completed_at >= start &&
@@ -141,7 +142,7 @@ export default function ProgressScreen() {
       ).length;
       return { label, value: count };
     });
-  }, [analyticsSets, isEn]);
+  }, [analyticsSets, isEn, nowMs]);
 
   // Ejercicios con historial para gráfico de 1RM
   const trackedExercises = useMemo(() => {

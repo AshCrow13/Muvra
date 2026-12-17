@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ArrowDown, ArrowLeft, ArrowUp, Play, Plus, Trash2, X } from 'lucide-react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   FlatList,
   Modal,
@@ -53,46 +53,39 @@ export default function RoutineDetailScreen() {
   const { lang, t, exerciseName, equipmentLabel } = useTranslation();
   const isEn = lang === 'en';
 
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
-  const [estimatedMinutes, setEstimatedMinutes] = useState('60');
-  const [scheduledDays, setScheduledDays] = useState<number[]>([]);
-  const [items, setItems] = useState<DraftRoutineItem[]>([]);
-  const [catalog, setCatalog] = useState<ExerciseModel[]>([]);
+  const catalog = useMemo(() => listExercises(), []);
+  const initialRoutine = useMemo(
+    () => (!isNew && id ? getRoutineWithExercises(id) : null),
+    [id, isNew]
+  );
+
+  const [name, setName] = useState(() => initialRoutine?.name ?? '');
+  const [description] = useState(() => initialRoutine?.description ?? '');
+  const [estimatedMinutes, setEstimatedMinutes] = useState(() =>
+    initialRoutine ? String(initialRoutine.estimated_minutes) : '60'
+  );
+  const [scheduledDays, setScheduledDays] = useState<number[]>(
+    () => initialRoutine?.scheduled_days ?? []
+  );
+  const [items, setItems] = useState<DraftRoutineItem[]>(() => {
+    if (!initialRoutine) return [];
+    const trackingByExId = new Map(catalog.map((c) => [c.id, c.tracking_type]));
+    return initialRoutine.items.map((it) => ({
+      exercise_id: it.exercise_id,
+      exercise_name: it.exercise_name,
+      exercise_name_es: it.exercise_name_es,
+      superset_group: it.superset_group ?? null,
+      tracking_type: trackingByExId.get(it.exercise_id) ?? 'weight_reps',
+      target_sets: it.target_sets,
+      target_reps_min: it.target_reps_min,
+      target_reps_max: it.target_reps_max,
+      rest_seconds: it.rest_seconds,
+      progression_rule: it.progression_rule,
+      weight_increment_kg: it.weight_increment_kg,
+    }));
+  });
   const [pickerOpen, setPickerOpen] = useState(false);
   const [search, setSearch] = useState('');
-
-  useEffect(() => {
-    const loadedCatalog = listExercises();
-    setCatalog(loadedCatalog);
-    if (!isNew && id) {
-      const existing = getRoutineWithExercises(id);
-      if (existing) {
-        const trackingByExId = new Map(
-          loadedCatalog.map((c) => [c.id, c.tracking_type])
-        );
-        setName(existing.name);
-        setDescription(existing.description ?? '');
-        setEstimatedMinutes(String(existing.estimated_minutes));
-        setScheduledDays(existing.scheduled_days ?? []);
-        setItems(
-          existing.items.map((it) => ({
-            exercise_id: it.exercise_id,
-            exercise_name: it.exercise_name,
-            exercise_name_es: it.exercise_name_es,
-            superset_group: it.superset_group ?? null,
-            tracking_type: trackingByExId.get(it.exercise_id) ?? 'weight_reps',
-            target_sets: it.target_sets,
-            target_reps_min: it.target_reps_min,
-            target_reps_max: it.target_reps_max,
-            rest_seconds: it.rest_seconds,
-            progression_rule: it.progression_rule,
-            weight_increment_kg: it.weight_increment_kg,
-          }))
-        );
-      }
-    }
-  }, [id, isNew]);
 
   const handleAddExercise = (ex: ExerciseModel) => {
     const isDuration = ex.tracking_type === 'duration';

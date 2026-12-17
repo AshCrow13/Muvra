@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { ChevronRight, Download, Sparkles, Upload, X } from 'lucide-react-native';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
@@ -27,7 +27,17 @@ export default function SettingsScreen() {
   const loadSettings = useSettingsStore((s) => s.loadSettings);
   const updateSettings = useSettingsStore((s) => s.updateSettings);
   const { lang, t, equipmentLabel } = useTranslation();
-  const [bwText, setBwText] = useState('');
+  const weightKey = `${settings.current_bodyweight_kg ?? ''}:${settings.weight_unit}`;
+  const [prevWeightKey, setPrevWeightKey] = useState(weightKey);
+  const [bwText, setBwText] = useState(() => {
+    const disp = toDisplayWeight(settings.current_bodyweight_kg, settings.weight_unit);
+    return disp !== null ? String(disp) : '';
+  });
+  if (weightKey !== prevWeightKey) {
+    setPrevWeightKey(weightKey);
+    const disp = toDisplayWeight(settings.current_bodyweight_kg, settings.weight_unit);
+    setBwText(disp !== null ? String(disp) : '');
+  }
 
   // Modales de respaldo JSON
   const [exportModalOpen, setExportModalOpen] = useState(false);
@@ -140,11 +150,6 @@ export default function SettingsScreen() {
       t('settings.demoBtn')
     );
   };
-
-  useEffect(() => {
-    const disp = toDisplayWeight(settings.current_bodyweight_kg, settings.weight_unit);
-    setBwText(disp !== null ? String(disp) : '');
-  }, [settings.current_bodyweight_kg, settings.weight_unit]);
 
   return (
     <SafeAreaView className="flex-1 bg-zinc-950">

@@ -20,8 +20,6 @@ import {
   listRoutines,
   type RoutineSummary,
 } from '@/db/repositories/routineRepository';
-
-type RoutineDetail = NonNullable<ReturnType<typeof getRoutineWithExercises>>;
 import {
   countStagnatedLinearExercises,
   discardSession,
@@ -50,6 +48,8 @@ import { useTranslation } from '@/i18n/useTranslation';
 import { useSettingsStore } from '@/store/settingsStore';
 import { confirmAction, showAlert } from '@/utils/confirm';
 
+type RoutineDetail = NonNullable<ReturnType<typeof getRoutineWithExercises>>;
+
 export default function RoutinesHomeScreen() {
   const router = useRouter();
   const { lang, t, exerciseName } = useTranslation();
@@ -65,9 +65,9 @@ export default function RoutinesHomeScreen() {
   const [energyLevel, setEnergyLevel] = useState<EnergyLevel>(3);
   const [availableMinutes, setAvailableMinutes] = useState<number>(60);
 
-  const today = new Date();
+  const today = useMemo(() => new Date(), []);
   const todayIso = getIsoWeekday(today);
-  const { startMs, endMs } = getWeekRange(today);
+  const { startMs, endMs } = useMemo(() => getWeekRange(today), [today]);
 
   const refresh = useCallback(() => {
     setActiveSession(getActiveSession());

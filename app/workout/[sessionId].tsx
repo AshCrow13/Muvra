@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RestTimerBanner } from '@/components/workout/RestTimerBanner';
-import { listExercises, type ExerciseModel } from '@/db/repositories/exerciseRepository';
+import { listExercises } from '@/db/repositories/exerciseRepository';
 import { evaluateExerciseProgression } from '@/domain/progression';
 import { formatCountdown } from '@/domain/restTimer';
 import { matchesExerciseQuery } from '@/domain/search';
@@ -84,7 +84,7 @@ export default function ActiveWorkoutScreen() {
   const [notFound, setNotFound] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [search, setSearch] = useState('');
-  const [catalog, setCatalog] = useState<ExerciseModel[]>([]);
+  const catalog = useMemo(() => listExercises(), []);
 
   // Modal de Sustitución Rápida
   const [subTarget, setSubTarget] = useState<{
@@ -96,13 +96,19 @@ export default function ActiveWorkoutScreen() {
   const [updateRoutineToo, setUpdateRoutineToo] = useState(false);
 
   useEffect(() => {
-    if (!sessionId) {
-      setNotFound(true);
-      return;
-    }
-    const found = loadSession(sessionId);
-    setNotFound(!found);
-    setCatalog(listExercises());
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (cancelled) return;
+      if (!sessionId) {
+        setNotFound(true);
+        return;
+      }
+      const found = loadSession(sessionId);
+      setNotFound(!found);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [sessionId, loadSession]);
 
   useEffect(() => {

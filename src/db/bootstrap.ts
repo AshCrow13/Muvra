@@ -14,14 +14,21 @@ export function useDatabaseBootstrap(): { ready: boolean; error: string | null }
 
   useEffect(() => {
     if (!success) return;
-    try {
-      seedDatabaseIfNeeded();
-      loadSettings();
-      void setupNotificationChannel();
-      setSeeded(true);
-    } catch (e) {
-      setSeedError(e instanceof Error ? e.message : String(e));
-    }
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (cancelled) return;
+      try {
+        seedDatabaseIfNeeded();
+        loadSettings();
+        void setupNotificationChannel();
+        setSeeded(true);
+      } catch (e) {
+        setSeedError(e instanceof Error ? e.message : String(e));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [success, loadSettings]);
 
   return {
